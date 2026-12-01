@@ -132,8 +132,12 @@ void board_init(void)
 	GPIOB->BSHR = 1U << BOARD_WAKE_PIN;
 	gpio_config_pin(GPIOB, BOARD_WAKE_PIN, GPIO_MODE_OUT_PP_2M);
 
-	/* PB2: MM_BUSY input with internal pull-down (BCR clears OUTDR bit -> pull-down) */
+	/* PB10: MM_BUSY input with internal pull-down (or pull-up when active-LOW) */
+#if BOARD_BUSY_ACTIVE_LOW
+	GPIOB->BSHR = 1U << BOARD_BUSY_PIN;
+#else
 	GPIOB->BCR = 1U << BOARD_BUSY_PIN;
+#endif
 	gpio_config_pin(GPIOB, BOARD_BUSY_PIN, GPIO_MODE_IN_PUPD);
 
 #if DEBUG_UART
@@ -181,8 +185,16 @@ void board_set_card_reset(bool asserted)
 {
 	if (asserted) {
 		GPIOB->BCR = 1U << BOARD_RESET_PIN;
+		gpio_config_pin(GPIOB, BOARD_RESET_PIN, GPIO_MODE_OUT_OD_2M);
 	} else {
+		/*
+		 * MMECH06 has a 100k + 2.2 uF RC network on RESET_N (tau = 220 ms).
+		 * Actively drive HIGH briefly to charge C7 before releasing PB0 to open-drain.
+		 */
 		GPIOB->BSHR = 1U << BOARD_RESET_PIN;
+		gpio_config_pin(GPIOB, BOARD_RESET_PIN, GPIO_MODE_OUT_PP_2M);
+		board_delay_ms(10U);
+		gpio_config_pin(GPIOB, BOARD_RESET_PIN, GPIO_MODE_OUT_OD_2M);
 	}
 }
 

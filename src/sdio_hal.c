@@ -6,6 +6,7 @@
 
 #include "board.h"
 #include "ch32v30x.h"
+#include "dbg.h"
 #include "sdio_hal_math.h"
 
 _Static_assert(SDIO_HAL_DCTRL_DBLOCKSIZE_SHIFT == (uint32_t)SDIO_DCTRL_DBLOCKSIZE_SHIFT,
@@ -124,6 +125,12 @@ static void hal_set_power(void *ctx, bool on)
 	g_powered = on;
 
 	if (on) {
+		dbg_printf("sdio: pwr_on pins RST=%u WAKE=%u BUSY=%u CMD=%u D3..0=%x\n",
+			   (unsigned int)((GPIOB->INDR >> BOARD_RESET_PIN) & 1U),
+			   (unsigned int)((GPIOB->INDR >> BOARD_WAKE_PIN) & 1U),
+			   (unsigned int)(board_get_mm_busy() ? 1U : 0U),
+			   (unsigned int)((GPIOD->INDR >> 2U) & 1U),
+			   (unsigned int)((GPIOC->INDR >> 8U) & 0xFU));
 		SDIO->POWER = SDIO_POWER_ON;
 		apply_clkcr(true);
 		SDIO->DCTRL = SDIO_DCTRL_SDIOEN;
@@ -210,9 +217,15 @@ static int hal_send_cmd(void *ctx, uint8_t cmd_idx, uint32_t arg,
 	SDIO->ICR = SDIO_CMD_FLAGS_MASK;
 
 	if ((sta & wait_mask) == 0U || (sta & SDIO_STA_CTIMEOUT) != 0U) {
+		dbg_printf("sdio: CMD%u arg=%08x err=%d STA=%08x RESP1=%08x\n",
+			   (unsigned int)cmd_idx, (unsigned int)arg,
+			   SDIO_ERR_CMD_TIMEOUT, (unsigned int)sta, (unsigned int)SDIO->RESP1);
 		return SDIO_ERR_CMD_TIMEOUT;
 	}
 	if ((sta & SDIO_STA_CCRCFAIL) != 0U && resp_type == SDIO_RESP_SHORT_CRC) {
+		dbg_printf("sdio: CMD%u arg=%08x err=%d STA=%08x RESP1=%08x\n",
+			   (unsigned int)cmd_idx, (unsigned int)arg,
+			   SDIO_ERR_CMD_CRC, (unsigned int)sta, (unsigned int)SDIO->RESP1);
 		return SDIO_ERR_CMD_CRC;
 	}
 
@@ -344,18 +357,34 @@ static int hal_cmd53_read(void *ctx, uint32_t arg, uint16_t blksz,
 		}
 	}
 
+	uint32_t dcount = SDIO->DCOUNT;
+
 	dma2_ch4_stop();
 	SDIO->DCTRL = SDIO_DCTRL_SDIOEN;
 	SDIO->DCTRL2 = 0U;
 	SDIO->ICR = SDIO_DATA_FLAGS_MASK;
 
 	if ((sta & err_mask) != 0U) {
-		return map_data_error(sta);
+		int err = map_data_error(sta);
+		dbg_printf("sdio: CMD53 rd arg=%08x len=%u err=%d STA=%08x DCOUNT=%u data=%02x %02x %02x %02x\n",
+			   (unsigned int)arg, (unsigned int)total_len, err,
+			   (unsigned int)sta, (unsigned int)dcount,
+			   (unsigned int)(total_len > 0U ? buf[0] : 0U),
+			   (unsigned int)(total_len > 1U ? buf[1] : 0U),
+			   (unsigned int)(total_len > 2U ? buf[2] : 0U),
+			   (unsigned int)(total_len > 3U ? buf[3] : 0U));
+		return err;
 	}
 	if ((sta & SDIO_STA_DATAEND) == 0U) {
+		dbg_printf("sdio: CMD53 rd arg=%08x len=%u err=%d STA=%08x DCOUNT=%u\n",
+			   (unsigned int)arg, (unsigned int)total_len, SDIO_ERR_DAT_TIMEOUT,
+			   (unsigned int)sta, (unsigned int)dcount);
 		return SDIO_ERR_DAT_TIMEOUT;
 	}
 	if (!dma_ok) {
+		dbg_printf("sdio: CMD53 rd arg=%08x len=%u err=%d STA=%08x DCOUNT=%u\n",
+			   (unsigned int)arg, (unsigned int)total_len, SDIO_ERR_DAT_OTHER,
+			   (unsigned int)sta, (unsigned int)dcount);
 		return SDIO_ERR_DAT_OTHER;
 	}
 	return SDIO_OK;
@@ -422,15 +451,24 @@ static int hal_cmd53_write(void *ctx, uint32_t arg, uint16_t blksz,
 		}
 	}
 
+	uint32_t dcount = SDIO->DCOUNT;
+
 	dma2_ch4_stop();
 	SDIO->DCTRL = SDIO_DCTRL_SDIOEN;
 	SDIO->DCTRL2 = 0U;
 	SDIO->ICR = SDIO_DATA_FLAGS_MASK;
 
 	if ((sta & err_mask) != 0U) {
-		return map_data_error(sta);
+		int err = map_data_error(sta);
+		dbg_printf("sdio: CMD53 wr arg=%08x len=%u err=%d STA=%08x DCOUNT=%u\n",
+			   (unsigned int)arg, (unsigned int)total_len, err,
+			   (unsigned int)sta, (unsigned int)dcount);
+		return err;
 	}
 	if ((sta & SDIO_STA_DATAEND) == 0U) {
+		dbg_printf("sdio: CMD53 wr arg=%08x len=%u err=%d STA=%08x DCOUNT=%u\n",
+			   (unsigned int)arg, (unsigned int)total_len, SDIO_ERR_DAT_TIMEOUT,
+			   (unsigned int)sta, (unsigned int)dcount);
 		return SDIO_ERR_DAT_TIMEOUT;
 	}
 	return SDIO_OK;

@@ -12,9 +12,11 @@ Standalone USB 2.0 High-Speed to SDIO bridge firmware for **nanoCH32V305** (`CH3
 | `SD_CMD` | `PD2` | SDIO command |
 | `RESET_N` | `PB0` | Active-LOW open-drain reset output |
 | `MM_WAKE` | `PB1` | Push-pull output to MM6108 `WAKE` (HIGH = awake, LOW = sleep) |
-| `MM_BUSY` | `PB2` | Input with internal pull-down from MM6108 `BUSY` (`BUSY_LOW=1` if active-LOW) |
+| `MM_BUSY` | `PB10` | Input with internal pull-down (pull-up if `BUSY_LOW=1`) from MM6108 `BUSY` |
 | `LED` | `PA3` | Active-LOW status LED (see `src/led_config.h` presets) |
 | `UART1_TX` | `PA9` | 115200 8N1 debug log (`DEBUG_UART=1`) |
+
+For visual pin-to-pin wiring diagrams connecting `nanoCH32V305` to a Morse Micro `MMECH06` evaluation board, see [`docs/mmech06-nanoch32v305-wiring.png`](docs/mmech06-nanoch32v305-wiring.png) (top view) or [`docs/mmech06-bottom-nanoch32v305-wiring.png`](docs/mmech06-bottom-nanoch32v305-wiring.png) (bottom view looking directly into the female `H4` socket).
 
 ## Building, Testing & Flashing
 

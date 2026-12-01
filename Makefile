@@ -3,6 +3,8 @@ TINYUSB_DIR  ?= ../tinyusb
 LINUX_DIR    ?= ../linux
 MORSE_DIR    ?= ../morse_driver
 SDIO_HS      ?= 0
+SDIO_DS_HZ   ?= 24000000
+SDIO_1BIT    ?= 0
 DEBUG_UART   ?= 1
 LED_PRESET   ?= LED_PRESET_SINGLE
 BUSY_LOW     ?= 0
@@ -25,6 +27,8 @@ WARN_TUSB  := -Wall -Wextra -Wno-unused-parameter
 
 DEFS := -DCFG_TUSB_MCU=OPT_MCU_CH32V307 \
         -DENABLE_SDIO_HS=$(SDIO_HS) \
+        -DSDIO_DS_CLOCK_HZ=$(SDIO_DS_HZ)U \
+        -DSDIO_FORCE_1BIT=$(SDIO_1BIT) \
         -DDEBUG_UART=$(DEBUG_UART) \
         -DLED_PRESET=$(LED_PRESET) \
         -DBOARD_BUSY_ACTIVE_LOW=$(BUSY_LOW)

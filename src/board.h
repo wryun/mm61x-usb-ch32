@@ -17,8 +17,8 @@
 /* PB1: push-pull MM_WAKE output (HIGH = keep MM6108 awake, LOW = allow sleep) */
 #define BOARD_WAKE_PIN       1U
 
-/* PB2: MM_BUSY input with internal pull-down (MM6108 -> host wake/busy indicator) */
-#define BOARD_BUSY_PIN       2U
+/* PB10: MM_BUSY input with internal pull-down (or pull-up if BUSY_LOW=1) */
+#define BOARD_BUSY_PIN       10U
 
 #ifndef BOARD_BUSY_ACTIVE_LOW
 #define BOARD_BUSY_ACTIVE_LOW 0

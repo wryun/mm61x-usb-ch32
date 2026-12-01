@@ -12,6 +12,8 @@
 #include <stddef.h>
 #include <string.h>
 
+#include "dbg.h"
+
 /* SDIO CCCR / FBR registers */
 #define SDIO_CCCR_IOEx          0x02U
 #define SDIO_CCCR_IORx          0x03U
@@ -34,8 +36,14 @@
 #define SDIO_OCR_3V3_WINDOW     0x00300000U
 
 #define SDIO_INIT_CLOCK_HZ      400000U
+#ifndef SDIO_DS_CLOCK_HZ
 #define SDIO_DS_CLOCK_HZ        24000000U
+#endif
 #define SDIO_HS_CLOCK_HZ        48000000U
+
+#ifndef SDIO_FORCE_1BIT
+#define SDIO_FORCE_1BIT         0
+#endif
 
 #define BASE_SET_MAX_RETRIES    3
 
@@ -326,6 +334,7 @@ int sdio_morse_card_init(sdio_morse_t *sm)
 {
 	uint32_t resp = 0U;
 	uint8_t val = 0U;
+	const char *stage = "start";
 	int err;
 
 	sdio_morse_hard_reset(sm);
@@ -337,12 +346,14 @@ int sdio_morse_card_init(sdio_morse_t *sm)
 	sm->hal->delay_ms(sm->hal_ctx, 5U);
 
 	/* CMD0: reset SDIO state */
+	stage = "CMD0";
 	err = sm->hal->send_cmd(sm->hal_ctx, 0U, 0U, SDIO_RESP_NONE, &resp);
 	if (err != SDIO_OK) {
 		goto fail;
 	}
 
 	/* CMD5 probe (arg = 0) */
+	stage = "CMD5 probe";
 	err = sm->hal->send_cmd(sm->hal_ctx, 5U, 0U, SDIO_RESP_SHORT_NOCRC, &resp);
 	if (err != SDIO_OK) {
 		goto fail;
@@ -354,6 +365,7 @@ int sdio_morse_card_init(sdio_morse_t *sm)
 	}
 
 	/* CMD5 voltage negotiation loop until Card Ready (bit 31) */
+	stage = "CMD5 ocr";
 	bool ready = false;
 	for (int i = 0; i < 100; i++) {
 		err = sm->hal->send_cmd(sm->hal_ctx, 5U, ocr, SDIO_RESP_SHORT_NOCRC, &resp);
@@ -367,11 +379,13 @@ int sdio_morse_card_init(sdio_morse_t *sm)
 		sm->hal->delay_ms(sm->hal_ctx, 5U);
 	}
 	if (!ready) {
+		stage = "CMD5 ready";
 		err = SDIO_ERR_CARD_INIT;
 		goto fail;
 	}
 
 	/* CMD3: get relative card address */
+	stage = "CMD3";
 	err = sm->hal->send_cmd(sm->hal_ctx, 3U, 0U, SDIO_RESP_SHORT_CRC, &resp);
 	if (err != SDIO_OK) {
 		goto fail;
@@ -379,17 +393,23 @@ int sdio_morse_card_init(sdio_morse_t *sm)
 	sm->rca = resp & 0xFFFF0000U;
 
 	/* CMD7: select card */
+	stage = "CMD7";
 	err = sm->hal->send_cmd(sm->hal_ctx, 7U, sm->rca, SDIO_RESP_SHORT_CRC, &resp);
 	if (err != SDIO_OK) {
 		goto fail;
 	}
 
-	/* Enable 4-bit bus width in CCCR */
+	/* Enable 4-bit (or 1-bit if SDIO_FORCE_1BIT) bus width in CCCR */
+	bool four_bit = (SDIO_FORCE_1BIT == 0);
+	stage = "CCCR_IF rd";
 	err = cmd52_read(sm, 0U, SDIO_CCCR_IF, &val);
 	if (err != SDIO_OK) {
 		goto fail;
 	}
-	val = (uint8_t)((val & ~0x03U) | SDIO_CCCR_IF_4BIT | SDIO_CCCR_IF_CD_DISABLE);
+	val = (uint8_t)((val & ~0x03U) |
+			(four_bit ? SDIO_CCCR_IF_4BIT : 0U) |
+			SDIO_CCCR_IF_CD_DISABLE);
+	stage = "CCCR_IF wr";
 	err = cmd52_write(sm, 0U, SDIO_CCCR_IF, val);
 	if (err != SDIO_OK) {
 		goto fail;
@@ -398,11 +418,13 @@ int sdio_morse_card_init(sdio_morse_t *sm)
 	/* Negotiate SDIO High-Speed if requested and supported */
 	bool use_hs = false;
 	if (sm->enable_hs) {
+		stage = "CCCR_SPEED rd";
 		err = cmd52_read(sm, 0U, SDIO_CCCR_SPEED, &val);
 		if (err != SDIO_OK) {
 			goto fail;
 		}
 		if ((val & SDIO_CCCR_SPEED_SHS) != 0U) {
+			stage = "CCCR_SPEED wr";
 			err = cmd52_write(sm, 0U, SDIO_CCCR_SPEED, SDIO_CCCR_SPEED_EHS);
 			if (err != SDIO_OK) {
 				goto fail;
@@ -412,15 +434,17 @@ int sdio_morse_card_init(sdio_morse_t *sm)
 	}
 
 	sm->high_speed_active = use_hs;
-	sm->hal->set_bus_width(sm->hal_ctx, true, use_hs);
+	sm->hal->set_bus_width(sm->hal_ctx, four_bit, use_hs);
 	sm->hal->set_clock(sm->hal_ctx, use_hs ? SDIO_HS_CLOCK_HZ : SDIO_DS_CLOCK_HZ);
 
 	/* Enable Func1 & Func2 */
+	stage = "IOEx";
 	err = cmd52_write(sm, 0U, SDIO_CCCR_IOEx, 0x06U);
 	if (err != SDIO_OK) {
 		goto fail;
 	}
 
+	stage = "IORx";
 	bool io_ready = false;
 	for (int i = 0; i < 100; i++) {
 		err = cmd52_read(sm, 0U, SDIO_CCCR_IORx, &val);
@@ -434,29 +458,35 @@ int sdio_morse_card_init(sdio_morse_t *sm)
 		sm->hal->delay_ms(sm->hal_ctx, 5U);
 	}
 	if (!io_ready) {
+		stage = "IORx ready";
 		err = SDIO_ERR_CARD_INIT;
 		goto fail;
 	}
 
 	/* Configure 512-byte block size on FBR1 and FBR2 */
+	stage = "FBR1_BLK0";
 	err = cmd52_write(sm, 0U, SDIO_FBR1_BLKSIZE_0, (uint8_t)(SDIO_BLOCK_SIZE & 0xFFU));
 	if (err != SDIO_OK) {
 		goto fail;
 	}
+	stage = "FBR1_BLK1";
 	err = cmd52_write(sm, 0U, SDIO_FBR1_BLKSIZE_1, (uint8_t)(SDIO_BLOCK_SIZE >> 8));
 	if (err != SDIO_OK) {
 		goto fail;
 	}
+	stage = "FBR2_BLK0";
 	err = cmd52_write(sm, 0U, SDIO_FBR2_BLKSIZE_0, (uint8_t)(SDIO_BLOCK_SIZE & 0xFFU));
 	if (err != SDIO_OK) {
 		goto fail;
 	}
+	stage = "FBR2_BLK1";
 	err = cmd52_write(sm, 0U, SDIO_FBR2_BLKSIZE_1, (uint8_t)(SDIO_BLOCK_SIZE >> 8));
 	if (err != SDIO_OK) {
 		goto fail;
 	}
 
 	/* Enable Func1 interrupt + Master interrupt enable (IENM | IEN1 = 0x03) */
+	stage = "IENx";
 	err = cmd52_write(sm, 0U, SDIO_CCCR_IENx, 0x03U);
 	if (err != SDIO_OK) {
 		goto fail;
@@ -465,9 +495,13 @@ int sdio_morse_card_init(sdio_morse_t *sm)
 	sdio_morse_reset_base_addr(sm);
 	sm->card_ready = true;
 	sm->chip_asleep = false;
+	dbg_printf("sdio_init: OK rca=%04x hs=%u\n",
+		   (unsigned int)(sm->rca >> 16), (unsigned int)(sm->high_speed_active ? 1U : 0U));
 	return SDIO_OK;
 
 fail:
+	(void)stage;
+	dbg_printf("sdio_init: FAIL at %s (err=%d resp=%08x)\n", stage, err, (unsigned int)resp);
 	sm->card_ready = false;
 	return err;
 }

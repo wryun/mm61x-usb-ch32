@@ -6,6 +6,8 @@
 
 #include <string.h>
 
+#include "dbg.h"
+
 static uint32_t read_le32(const uint8_t *p)
 {
 	return (uint32_t)p[0] |
@@ -68,6 +70,7 @@ void morse_usb_proto_init(morse_usb_proto_t *ctx,
 
 void morse_usb_proto_on_usb_reset(morse_usb_proto_t *ctx)
 {
+	dbg_printf("usb: reset\n");
 	ctx->configured = false;
 	ctx->usb_suspended = false;
 	ctx->remote_wakeup_en = false;
@@ -87,6 +90,8 @@ void morse_usb_proto_on_usb_reset(morse_usb_proto_t *ctx)
 
 void morse_usb_proto_on_configured(morse_usb_proto_t *ctx, uint16_t bulk_mps)
 {
+	dbg_printf("usb: configured mps=%u card_ready=%u\n",
+		   (unsigned int)bulk_mps, (unsigned int)(ctx->sdio.card_ready ? 1U : 0U));
 	ctx->configured = true;
 	ctx->usb_suspended = false;
 	ctx->bulk_mps = bulk_mps;
@@ -278,10 +283,18 @@ void morse_usb_proto_poll(morse_usb_proto_t *ctx)
 		sdio_morse_wake(&ctx->sdio);
 		int err = sdio_morse_read(&ctx->sdio, ctx->cmd_addr, ctx->xfer_buf, ctx->cmd_len);
 		if (err != SDIO_OK) {
+			dbg_printf("usb: READ addr=%08x len=%u err=%d ready=%u\n",
+				   (unsigned int)ctx->cmd_addr, (unsigned int)ctx->cmd_len, err,
+				   (unsigned int)(ctx->sdio.card_ready ? 1U : 0U));
 			ctx->stat_sdio_errors++;
 			memset(ctx->xfer_buf, 0, ctx->cmd_len);
 		} else {
 			ctx->stat_rx_bytes += ctx->cmd_len;
+			if (ctx->stat_rx_bytes == 4U && ctx->cmd_len == 4U) {
+				dbg_printf("usb: first READ addr=%08x -> %08x\n",
+					   (unsigned int)ctx->cmd_addr,
+					   (unsigned int)read_le32(ctx->xfer_buf));
+			}
 		}
 		ctx->state = MORSE_PROTO_WAIT_READ_IN;
 		if (ctx->usb->send_bulk_in(ctx->usb_ctx, ctx->xfer_buf, (uint16_t)ctx->cmd_len)) {
@@ -297,6 +310,9 @@ void morse_usb_proto_poll(morse_usb_proto_t *ctx)
 		sdio_morse_wake(&ctx->sdio);
 		int err = sdio_morse_write(&ctx->sdio, ctx->cmd_addr, ctx->xfer_buf, ctx->cmd_len);
 		if (err != SDIO_OK) {
+			dbg_printf("usb: WRITE addr=%08x len=%u err=%d ready=%u\n",
+				   (unsigned int)ctx->cmd_addr, (unsigned int)ctx->cmd_len, err,
+				   (unsigned int)(ctx->sdio.card_ready ? 1U : 0U));
 			ctx->stat_sdio_errors++;
 		} else {
 			ctx->stat_tx_bytes += ctx->cmd_len;

@@ -18,6 +18,14 @@
 #define ENABLE_SDIO_HS 0
 #endif
 
+#ifndef SDIO_DS_CLOCK_HZ
+#define SDIO_DS_CLOCK_HZ 24000000U
+#endif
+
+#ifndef SDIO_FORCE_1BIT
+#define SDIO_FORCE_1BIT 0
+#endif
+
 static morse_usb_proto_t g_morse_usb;
 
 static void on_sdio_irq(void *ctx)
@@ -34,8 +42,14 @@ int main(void)
 	dbg_printf("\n=== ch32-usb-morse (CH32V305RBT6) ===\n");
 	dbg_printf("SDIO DCTRL2 RANDOM_LEN_EN: %s\n",
 		   sdio_hal_probe_dctrl2() ? "supported" : "absent (OP=1 split fallback)");
-	dbg_printf("SDIO clock target: %s\n",
-		   ENABLE_SDIO_HS ? "48 MHz (High-Speed)" : "24 MHz (Default-Speed)");
+#if ENABLE_SDIO_HS
+	dbg_printf("SDIO clock target: 48 MHz (High-Speed, %s)\n",
+		   SDIO_FORCE_1BIT ? "1-bit" : "4-bit");
+#else
+	dbg_printf("SDIO clock target: %u MHz (Default-Speed, %s)\n",
+		   (unsigned int)(SDIO_DS_CLOCK_HZ / 1000000U),
+		   SDIO_FORCE_1BIT ? "1-bit" : "4-bit");
+#endif
 
 	usb_morse_bind(&g_morse_usb);
 	morse_usb_proto_init(&g_morse_usb,

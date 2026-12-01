@@ -7,7 +7,7 @@
  *
  * Pin selection notes for nanoCH32V305 (CH32V305RBT6):
  *   - Safe general-purpose 3.3V GPIOs: PA0..PA7 (PA3 = onboard D1 active-LOW),
- *     PB8..PB15, PC0..PC7 (PB0=RESET_N, PB1=MM_WAKE, PB2=MM_BUSY).
+ *     PB8..PB9, PB11..PB15, PC0..PC7 (PB0=RESET_N, PB1=MM_WAKE, PB10=MM_BUSY).
  *   - Avoid PA13/PA14/PA15/PB3/PB4 (SWD/JTAG) and PC13..PC15 (3 mA RTC domain).
  */
 

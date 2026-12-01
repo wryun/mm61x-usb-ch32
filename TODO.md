@@ -16,7 +16,7 @@ Pre-hardware compilation (`riscv64-unknown-elf-gcc`), mocked host unit tests (`m
 ## 3. MM6108 Wiring & Power
 - [ ] Wire a 3.3V-strapped MM6108 module powered from a dedicated 3.3V supply (common `GND` with `nanoCH32V305`; do not draw Wi-Fi HaLow TX peaks from the onboard `ME6211C33M5G` LDO) to:
   - SDIO: `PC8`–`PC11` (`SD_D0`–`SD_D3`), `PC12` (`SD_CLK`), `PD2` (`SD_CMD`)
-  - Control GPIOs: `PB0` (`RESET_N`), `PB1` (`MM_WAKE`), `PB2` (`MM_BUSY` — rebuild with `make BUSY_LOW=1` if your module's `BUSY` pin is active-LOW)
+  - Control GPIOs: `PB0` (`RESET_N`), `PB1` (`MM_WAKE`), `PB10` (`MM_BUSY` — rebuild with `make BUSY_LOW=1` if your module's `BUSY` pin is active-LOW)
 - [ ] Keep SDIO wires short with a solid ground return (especially before enabling `48 MHz` `SDIO_HS=1`).
 
 ## 4. Bus Test & Normal `morse.ko` Bring-Up (`24 MHz`, Powersave Off)
@@ -29,7 +29,7 @@ Pre-hardware compilation (`riscv64-unknown-elf-gcc`), mocked host unit tests (`m
 
 ## 5. Powersave (`MM_WAKE` / `MM_BUSY`) & USB Remote Wakeup
 - [ ] Reload `morse.ko` with powersave enabled (default `enable_ps=1`) and enable USB autosuspend on the `325b:6100` device (`power/control = auto`).
-- [ ] Scope/log `PB1` (`MM_WAKE`), `PB2` (`MM_BUSY`), and `PC12` (`SD_CLK`) across USB suspend/resume:
+- [ ] Scope/log `PB1` (`MM_WAKE`), `PB10` (`MM_BUSY`), and `PC12` (`SD_CLK`) across USB suspend/resume:
   - Confirm `SD_CLK` gates off and `MM_WAKE` drives LOW on USB suspend, and `MM_WAKE` drives HIGH + waits for `MM_BUSY` before resuming SDIO traffic on host wake.
   - Confirm an incoming MM6108 wake event (`MM_BUSY` assertion while suspended) triggers USB remote wakeup (`tud_remote_wakeup()`) and wakes the host driver cleanly without dropped packets or lockups.
 
