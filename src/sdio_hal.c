@@ -415,23 +415,43 @@ static int hal_cmd53_write(void *ctx, uint32_t arg, uint16_t blksz,
 
 	if (use_dma) {
 		dma2_ch4_start((void *)(uintptr_t)buf, total_len >> 2, true);
-	}
-
-	SDIO->DCTRL = dctrl;
-
-	const uint32_t err_mask = SDIO_STA_DCRCFAIL | SDIO_STA_DTIMEOUT |
-				  SDIO_STA_TXUNDERR | SDIO_STA_STBITERR;
-	uint32_t sta = 0U;
-	uint32_t timeout = SDIO_DATA_POLL_TIMEOUT;
-
-	if (!use_dma) {
+		SDIO->DCTRL = dctrl;
+	} else {
+		/*
+		 * Pre-pack up to 8 words (32 B, fits in 32-word TX FIFO) and push
+		 * them atomically with DTEN=1 so byte packing or IRQ preemption
+		 * cannot cause TXUNDERR on short polled CMD53 writes.
+		 */
+		uint32_t pre[8];
+		uint32_t pre_bytes = (total_len < 32U) ? total_len : 32U;
+		uint32_t pre_words = (pre_bytes + 3U) >> 2;
 		uint32_t offset = 0U;
-		while (offset < total_len && timeout-- > 0U) {
-			sta = SDIO->STA;
-			if ((sta & err_mask) != 0U) {
+
+		for (uint32_t w = 0U; w < pre_words; w++) {
+			uint32_t word = 0U;
+			for (uint32_t b = 0U; b < 4U && offset < pre_bytes; b++) {
+				word |= (uint32_t)buf[offset++] << (b * 8U);
+			}
+			pre[w] = word;
+		}
+
+		__disable_irq();
+		SDIO->DCTRL = dctrl;
+		for (uint32_t w = 0U; w < pre_words; w++) {
+			SDIO->FIFO = pre[w];
+		}
+		__enable_irq();
+
+		const uint32_t err_mask_polled = SDIO_STA_DCRCFAIL | SDIO_STA_DTIMEOUT |
+						 SDIO_STA_TXUNDERR | SDIO_STA_STBITERR;
+		uint32_t p_sta = 0U;
+		uint32_t p_timeout = SDIO_DATA_POLL_TIMEOUT;
+		while (offset < total_len && p_timeout-- > 0U) {
+			p_sta = SDIO->STA;
+			if ((p_sta & err_mask_polled) != 0U) {
 				break;
 			}
-			if ((sta & SDIO_STA_TXFIFOF) == 0U) {
+			if ((p_sta & SDIO_STA_TXFIFOF) == 0U) {
 				uint32_t word = 0U;
 				for (uint32_t b = 0U; b < 4U && offset < total_len; b++) {
 					word |= (uint32_t)buf[offset++] << (b * 8U);
@@ -440,6 +460,11 @@ static int hal_cmd53_write(void *ctx, uint32_t arg, uint16_t blksz,
 			}
 		}
 	}
+
+	const uint32_t err_mask = SDIO_STA_DCRCFAIL | SDIO_STA_DTIMEOUT |
+				  SDIO_STA_TXUNDERR | SDIO_STA_STBITERR;
+	uint32_t sta = 0U;
+	uint32_t timeout = SDIO_DATA_POLL_TIMEOUT;
 
 	while (timeout-- > 0U) {
 		sta = SDIO->STA;

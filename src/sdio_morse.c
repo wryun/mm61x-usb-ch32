@@ -559,6 +559,15 @@ int sdio_morse_write(sdio_morse_t *sm, uint32_t addr, const uint8_t *data, uint3
 		return SDIO_ERR_INVALID_ARG;
 	}
 
+	bool is_digital_reset = false;
+	if (addr == MM6108_REG_RESET && len == 4U) {
+		uint32_t val = (uint32_t)data[0] |
+			       ((uint32_t)data[1] << 8) |
+			       ((uint32_t)data[2] << 16) |
+			       ((uint32_t)data[3] << 24);
+		is_digital_reset = (val == MM6108_REG_RESET_VALUE);
+	}
+
 	uint32_t offset = 0U;
 	uint32_t remaining = len;
 
@@ -575,6 +584,10 @@ int sdio_morse_write(sdio_morse_t *sm, uint32_t addr, const uint8_t *data, uint3
 		uint8_t fn = 1U;
 		int err = select_func(sm, cur_addr, chunk, access, &fn);
 		if (err != SDIO_OK) {
+			if (is_digital_reset) {
+				dbg_printf("sdio: 0xDEAD write failed (%d), hard-resetting card\n", err);
+				return sdio_morse_card_init(sm);
+			}
 			return err;
 		}
 
@@ -582,6 +595,10 @@ int sdio_morse_write(sdio_morse_t *sm, uint32_t addr, const uint8_t *data, uint3
 		if (access == MORSE_CONFIG_ACCESS_4BYTE) {
 			err = cmd53_write_chunk(sm, fn, reg_off, data + offset, chunk);
 			if (err != SDIO_OK) {
+				if (is_digital_reset) {
+					dbg_printf("sdio: 0xDEAD write failed (%d), hard-resetting card\n", err);
+					return sdio_morse_card_init(sm);
+				}
 				return err;
 			}
 		} else {
@@ -598,14 +615,8 @@ int sdio_morse_write(sdio_morse_t *sm, uint32_t addr, const uint8_t *data, uint3
 	}
 
 	/* Snoop MM6108 digital reset so cached SDIO address windows are invalidated. */
-	if (addr == MM6108_REG_RESET && len == 4U) {
-		uint32_t val = (uint32_t)data[0] |
-			       ((uint32_t)data[1] << 8) |
-			       ((uint32_t)data[2] << 16) |
-			       ((uint32_t)data[3] << 24);
-		if (val == MM6108_REG_RESET_VALUE) {
-			sdio_morse_reset_base_addr(sm);
-		}
+	if (is_digital_reset) {
+		sdio_morse_reset_base_addr(sm);
 	}
 
 	return SDIO_OK;

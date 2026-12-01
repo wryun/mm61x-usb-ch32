@@ -1,0 +1,516 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1520" viewBox="0 0 2400 1520">
+<rect x="0.0" y="0.0" width="2400.0" height="1520.0" fill="#F1F5F9" stroke="none" stroke-width="1" rx="0" />
+<rect x="0.0" y="0.0" width="2400.0" height="94.0" fill="#0F172A" stroke="none" stroke-width="1" rx="0" />
+<text x="44.0" y="42.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="27" font-weight="bold" fill="#FFFFFF" text-anchor="start" >nanoCH32V305 v1.1  ↔  Morse Micro MMECH06 v8.1 (MM6108) Wiring Diagram</text>
+<text x="44.0" y="72.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#CBD5E1" text-anchor="start" >4-bit SDIO (PC8–PC12, PD2) + Control GPIOs (PB0=RESET_N, PB1=MM_WAKE, PB10=MM_BUSY) + UART1_TX (PA9)  |  Female H4 Socket / Bottom View</text>
+<rect x="1800.0" y="17.0" width="560.0" height="60.0" fill="#1E293B" stroke="#E84393" stroke-width="2.2" rx="8" />
+<text x="2080.0" y="42.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#F9A8D4" text-anchor="middle" >MM_BUSY Polarity: ACTIVE-HIGH (BUSY_LOW=0)</text>
+<text x="2080.0" y="64.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal" fill="#E2E8F0" text-anchor="middle" >PB10 replaces PB2 (PB2 is BOOT1, unrouted on nanoCH32V305)</text>
+<rect x="85.0" y="110.0" width="920.0" height="32.0" fill="#1E293B" stroke="none" stroke-width="1" rx="6" />
+<text x="545.0" y="131.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#F8FAFC" text-anchor="middle" >nanoCH32V305 v1.1 (CH32V305RBT6) — Top View</text>
+<rect x="1365.0" y="110.0" width="955.0" height="32.0" fill="#4C1D95" stroke="none" stroke-width="1" rx="6" />
+<text x="1842.5" y="131.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16.5" font-weight="bold" fill="#F8FAFC" text-anchor="middle" >Morse Micro MMECH06 v8.1 — BOTTOM VIEW (Looking into Female H4 Socket)</text>
+<rect x="89.0" y="335.0" width="920.0" height="315.0" fill="#0F172A" fill-opacity="0.12" rx="10"/>
+<rect x="85.0" y="330.0" width="920.0" height="315.0" fill="#1C1F26" stroke="#475569" stroke-width="2.5" rx="10" />
+<rect x="69.0" y="388.0" width="66.0" height="72.0" fill="#CBD5E1" stroke="#64748B" stroke-width="2" rx="4" />
+<text x="143.0" y="420.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#94A3B8" text-anchor="start" >USB1-FS (J3)</text>
+<text x="143.0" y="436.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="normal" fill="#64748B" text-anchor="start" >ROM ISP Flash</text>
+<rect x="69.0" y="514.0" width="66.0" height="72.0" fill="#E2E8F0" stroke="#22C55E" stroke-width="2.5" rx="4" />
+<text x="143.0" y="546.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#4ADE80" text-anchor="start" >USB2-HS (J1)</text>
+<text x="143.0" y="562.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#86EFAC" text-anchor="start" >Connect Host Here</text>
+<rect x="14.0" y="518.0" width="54.0" height="64.0" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8" rx="6" />
+<text x="41.0" y="541.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#15803D" text-anchor="middle" >HOST</text>
+<text x="41.0" y="557.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#15803D" text-anchor="middle" >USB</text>
+<text x="41.0" y="572.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#15803D" text-anchor="middle" >480M</text>
+<rect x="250.0" y="404.0" width="34.0" height="34.0" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5" rx="4" />
+<circle cx="267.0" cy="421.0" r="9.0" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>
+<text x="291.0" y="425.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#CBD5E1" text-anchor="start" >RST</text>
+<rect x="250.0" y="536.0" width="34.0" height="34.0" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5" rx="4" />
+<circle cx="267.0" cy="553.0" r="9.0" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>
+<text x="291.0" y="557.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#94A3B8" text-anchor="start" >BOOT (BOOT0)</text>
+<g transform="translate(510,487.5) rotate(-45)"><rect x="-54" y="-54" width="108" height="108" fill="#111827" stroke="#64748B" stroke-width="2" rx="4"/><circle cx="-38" cy="38" r="4" fill="#94A3B8"/></g>
+<text x="510.0" y="481.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#F8FAFC" text-anchor="middle" >CH32V305</text>
+<text x="510.0" y="497.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#F8FAFC" text-anchor="middle" >RBT6</text>
+<text x="790.0" y="422.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#CBD5E1" text-anchor="start" >MUSE LAB</text>
+<text x="760.0" y="562.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#E2E8F0" text-anchor="start" >nanoCH32V305 v1.1</text>
+<rect x="920.0" y="438.0" width="42.0" height="98.0" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5" rx="3" />
+<text x="941.0" y="491.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#475569" text-anchor="middle" >LCD</text>
+<text x="113.0" y="358.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#94A3B8" text-anchor="start" >J5</text>
+<text x="113.0" y="625.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#94A3B8" text-anchor="start" >J6</text>
+<text x="161.0" y="378.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >G</text>
+<circle cx="194.5" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="194.5" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="194.5" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >5V</text>
+<text x="228.0" y="378.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >A9</text>
+<circle cx="261.5" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="261.5" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="261.5" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >A8</text>
+<text x="295.0" y="378.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >C9</text>
+<text x="328.5" y="378.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >C8</text>
+<circle cx="362.0" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="362.0" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="362.0" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >C7</text>
+<circle cx="395.5" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="395.5" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="395.5" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >C6</text>
+<circle cx="429.0" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="429.0" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="429.0" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >B15</text>
+<circle cx="462.5" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="462.5" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="462.5" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >B14</text>
+<circle cx="496.0" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="496.0" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="496.0" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >B13</text>
+<circle cx="529.5" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="529.5" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="529.5" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >B12</text>
+<circle cx="563.0" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="563.0" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="563.0" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >B11</text>
+<text x="596.5" y="378.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >B10</text>
+<text x="630.0" y="378.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >B1</text>
+<text x="663.5" y="378.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >B0</text>
+<circle cx="697.0" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="697.0" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="697.0" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >C5</text>
+<circle cx="730.5" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="730.5" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="730.5" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >C4</text>
+<circle cx="764.0" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="764.0" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="764.0" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >A7</text>
+<circle cx="797.5" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="797.5" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="797.5" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >A6</text>
+<circle cx="831.0" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="831.0" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="831.0" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >A5</text>
+<circle cx="864.5" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="864.5" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="864.5" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >A4</text>
+<circle cx="898.0" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="898.0" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="898.0" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >A3</text>
+<circle cx="931.5" cy="354.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="931.5" cy="354.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="931.5" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >3V3</text>
+<text x="965.0" y="378.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >G</text>
+<circle cx="161.0" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="161.0" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="161.0" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >G</text>
+<circle cx="194.5" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="194.5" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="194.5" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >5V</text>
+<circle cx="228.0" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="228.0" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="228.0" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >A14</text>
+<circle cx="261.5" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="261.5" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="261.5" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >A15</text>
+<text x="295.0" y="604.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >C10</text>
+<text x="328.5" y="604.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >C11</text>
+<text x="362.0" y="604.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >C12</text>
+<text x="395.5" y="604.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >D2</text>
+<circle cx="429.0" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="429.0" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="429.0" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >B3</text>
+<circle cx="462.5" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="462.5" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="462.5" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >B4</text>
+<circle cx="496.0" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="496.0" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="496.0" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >B5</text>
+<circle cx="529.5" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="529.5" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="529.5" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >B8</text>
+<circle cx="563.0" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="563.0" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="563.0" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >B9</text>
+<circle cx="596.5" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="596.5" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="596.5" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >C13</text>
+<circle cx="630.0" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="630.0" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="630.0" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >A13</text>
+<circle cx="663.5" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="663.5" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="663.5" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >A10</text>
+<circle cx="697.0" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="697.0" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="697.0" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >C0</text>
+<circle cx="730.5" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="730.5" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="730.5" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >C1</text>
+<circle cx="764.0" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="764.0" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="764.0" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >C2</text>
+<circle cx="797.5" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="797.5" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="797.5" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >C3</text>
+<circle cx="831.0" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="831.0" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="831.0" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >A0</text>
+<circle cx="864.5" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="864.5" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="864.5" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >A1</text>
+<circle cx="898.0" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="898.0" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="898.0" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >A2</text>
+<circle cx="931.5" cy="621.0" r="9.5" fill="#334155" stroke="#94A3B8" stroke-width="1.2"/>
+<circle cx="931.5" cy="621.0" r="4.0" fill="#0F172A" stroke="none" stroke-width="1"/>
+<text x="931.5" y="605.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="normal" fill="#94A3B8" text-anchor="middle" >3V3</text>
+<text x="965.0" y="604.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >G</text>
+<rect x="1369.0" y="350.0" width="955.0" height="650.0" fill="#0F172A" fill-opacity="0.12" rx="18"/>
+<rect x="1365.0" y="345.0" width="955.0" height="650.0" fill="#6B21A8" stroke="#4C1D95" stroke-width="2.5" rx="18" />
+<circle cx="1399.0" cy="379.0" r="15.0" fill="#F1F5F9" stroke="#FDE047" stroke-width="2.5"/>
+<circle cx="2286.0" cy="379.0" r="15.0" fill="#F1F5F9" stroke="#FDE047" stroke-width="2.5"/>
+<circle cx="1399.0" cy="961.0" r="15.0" fill="#F1F5F9" stroke="#FDE047" stroke-width="2.5"/>
+<circle cx="2286.0" cy="961.0" r="15.0" fill="#F1F5F9" stroke="#FDE047" stroke-width="2.5"/>
+<rect x="1431.0" y="353.0" width="823.0" height="80.0" fill="#18181B" stroke="#94A3B8" stroke-width="1.8" rx="6" />
+<text x="1423.0" y="398.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#F3E8FF" text-anchor="end" >H4</text>
+<circle cx="1453.0" cy="373.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="1453.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >40</text>
+<circle cx="1494.0" cy="373.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="1494.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >38</text>
+<circle cx="1535.0" cy="373.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="1535.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >36</text>
+<circle cx="1535.0" cy="413.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="1535.0" y="416.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >35</text>
+<circle cx="1576.0" cy="373.0" r="10.5" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="1576.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#CBD5E1" text-anchor="middle" >34</text>
+<circle cx="1576.0" cy="413.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="1576.0" y="416.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >33</text>
+<circle cx="1617.0" cy="373.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="1617.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >32</text>
+<circle cx="1617.0" cy="413.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="1617.0" y="416.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >31</text>
+<circle cx="1658.0" cy="373.0" r="10.5" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="1658.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#CBD5E1" text-anchor="middle" >30</text>
+<circle cx="1699.0" cy="373.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="1699.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >28</text>
+<circle cx="1699.0" cy="413.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="1699.0" y="416.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >27</text>
+<circle cx="1740.0" cy="413.0" r="10.5" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="1740.0" y="416.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#CBD5E1" text-anchor="middle" >25</text>
+<circle cx="1781.0" cy="373.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="1781.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >24</text>
+<circle cx="1781.0" cy="413.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="1781.0" y="416.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >23</text>
+<circle cx="1822.0" cy="413.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="1822.0" y="416.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >21</text>
+<circle cx="1863.0" cy="373.0" r="10.5" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="1863.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#CBD5E1" text-anchor="middle" >20</text>
+<circle cx="1863.0" cy="413.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="1863.0" y="416.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >19</text>
+<circle cx="1904.0" cy="413.0" r="10.5" fill="#78350F" stroke="#FDE047" stroke-width="1.4"/>
+<text x="1904.0" y="416.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#FEF08A" text-anchor="middle" >17</text>
+<circle cx="2027.0" cy="373.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="2027.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >12</text>
+<circle cx="2027.0" cy="413.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="2027.0" y="416.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >11</text>
+<circle cx="2068.0" cy="373.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="2068.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >10</text>
+<circle cx="2068.0" cy="413.0" r="10.5" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="2068.0" y="416.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#CBD5E1" text-anchor="middle" >9</text>
+<circle cx="2109.0" cy="373.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="2109.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >8</text>
+<circle cx="2109.0" cy="413.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="2109.0" y="416.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >7</text>
+<circle cx="2150.0" cy="373.0" r="10.5" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="2150.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#CBD5E1" text-anchor="middle" >6</text>
+<circle cx="2191.0" cy="373.0" r="10.5" fill="#7F1D1D" stroke="#FCA5A5" stroke-width="1.3"/>
+<text x="2191.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#FECACA" text-anchor="middle" >4</text>
+<circle cx="2191.0" cy="413.0" r="10.5" fill="#3F3F46" stroke="#D8B4FE" stroke-width="1.2"/>
+<text x="2191.0" y="416.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#E9D5FF" text-anchor="middle" >3</text>
+<circle cx="2232.0" cy="373.0" r="10.5" fill="#7F1D1D" stroke="#FCA5A5" stroke-width="1.3"/>
+<text x="2232.0" y="376.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="8.5" font-weight="normal" fill="#FECACA" text-anchor="middle" >2</text>
+<rect x="2221.5" y="402.5" width="21.0" height="21.0" fill="#78350F" stroke="#FDE047" stroke-width="1.8" rx="2" />
+<text x="2232.0" y="416.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" font-weight="bold" fill="#FEF08A" text-anchor="middle" >1</text>
+<rect x="1379.0" y="473.0" width="927.0" height="92.0" fill="#581C87" stroke="#9333EA" stroke-width="1" rx="6" />
+<text x="1658.0" y="445.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#E9D5FF" text-anchor="middle" >29</text>
+<text x="1863.0" y="445.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#E9D5FF" text-anchor="middle" >19</text>
+<text x="2068.0" y="445.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#E9D5FF" text-anchor="middle" >9</text>
+<text x="2232.0" y="445.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#E9D5FF" text-anchor="middle" >1</text>
+<rect x="1465.0" y="610.0" width="225.0" height="38.0" fill="#FFFFFF" stroke="none" stroke-width="1" rx="5" />
+<text x="1577.5" y="635.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#6B21A8" text-anchor="middle" >MMECH06 V8.1</text>
+<text x="1577.5" y="670.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#FDE047" text-anchor="middle" >BOTTOM VIEW — Female H4 Socket</text>
+<rect x="2268.0" y="580.0" width="68.0" height="86.0" fill="#581C87" stroke="#4ADE80" stroke-width="2" rx="5" stroke-dasharray="6,4"/>
+<text x="2256.0" y="613.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#86EFAC" text-anchor="end" >J1: USB-C 5V (top side)</text>
+<text x="2256.0" y="631.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#DCFCE7" text-anchor="end" >Power MMECH06 Here</text>
+<text x="2256.0" y="647.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="normal" fill="#FDE047" text-anchor="end" >(Do NOT tie 3V3 to CH32)</text>
+<rect x="1460.0" y="700.0" width="395.0" height="165.0" fill="#4C1D95" stroke="#A855F7" stroke-width="1.5" rx="8" stroke-dasharray="6,4"/>
+<text x="1480.0" y="728.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="start" >Top-Side Components (Flip board to verify):</text>
+<text x="1480.0" y="753.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#86EFAC" text-anchor="start" >• H6 Jumper: ON (3.3V → VDDIO)</text>
+<text x="1480.0" y="775.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#86EFAC" text-anchor="start" >• J2 Jumpers: VDDIO, VBAT, VFEM all ON</text>
+<text x="1480.0" y="797.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#E9D5FF" text-anchor="start" >• H2 Header: OPEN (default 3.3V VFEM)</text>
+<text x="1480.0" y="819.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#CBD5E1" text-anchor="start" >• MM6108 module is on the opposite (top) side</text>
+<text x="1480.0" y="841.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#FDE047" text-anchor="start" >• Pin 1 is square yellow pad at bottom-right of H4</text>
+<rect x="1918.0" y="963.0" width="92.0" height="68.0" fill="#D4AF37" stroke="#854D0E" stroke-width="2" rx="4" />
+<rect x="1940.0" y="1031.0" width="48.0" height="34.0" fill="#CA8A04" stroke="#854D0E" stroke-width="1.8" rx="2" />
+<text x="1964.0" y="1001.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E293B" text-anchor="middle" >SMA (H7)</text>
+<polyline points="965.0,354.0 965.0,164.0 1986.0,164.0 1986.0,373.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="965.0,354.0 965.0,164.0 1986.0,164.0 1986.0,373.0" fill="none" stroke="#334155" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="596.5,354.0 596.5,188.0 1740.0,188.0 1740.0,373.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="596.5,354.0 596.5,188.0 1740.0,188.0 1740.0,373.0" fill="none" stroke="#E84393" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="328.5,354.0 328.5,212.0 1904.0,212.0 1904.0,373.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="328.5,354.0 328.5,212.0 1904.0,212.0 1904.0,373.0" fill="none" stroke="#2E86C1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="295.0,354.0 295.0,236.0 1822.0,236.0 1822.0,373.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="295.0,354.0 295.0,236.0 1822.0,236.0 1822.0,373.0" fill="none" stroke="#8E44AD" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="630.0,354.0 630.0,260.0 1165.0,260.0 1165.0,482.0 2150.0,482.0 2150.0,413.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="630.0,354.0 630.0,260.0 1165.0,260.0 1165.0,482.0 2150.0,482.0 2150.0,413.0" fill="none" stroke="#D4AC0D" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="663.5,354.0 663.5,284.0 1140.0,284.0 1140.0,496.0 1658.0,496.0 1658.0,413.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="663.5,354.0 663.5,284.0 1140.0,284.0 1140.0,496.0 1658.0,496.0 1658.0,413.0" fill="none" stroke="#C0392B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="395.5,621.0 395.5,672.0 1085.0,672.0 1085.0,308.0 1945.0,308.0 1945.0,373.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="395.5,621.0 395.5,672.0 1085.0,672.0 1085.0,308.0 1945.0,308.0 1945.0,373.0" fill="none" stroke="#E67E22" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="362.0,621.0 362.0,696.0 1112.0,696.0 1112.0,510.0 1945.0,510.0 1945.0,413.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="362.0,621.0 362.0,696.0 1112.0,696.0 1112.0,510.0 1945.0,510.0 1945.0,413.0" fill="none" stroke="#D92B2B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="328.5,621.0 328.5,720.0 1192.0,720.0 1192.0,524.0 1986.0,524.0 1986.0,413.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="328.5,621.0 328.5,720.0 1192.0,720.0 1192.0,524.0 1986.0,524.0 1986.0,413.0" fill="none" stroke="#27AE60" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="295.0,621.0 295.0,744.0 1220.0,744.0 1220.0,538.0 1494.0,538.0 1494.0,413.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="295.0,621.0 295.0,744.0 1220.0,744.0 1220.0,538.0 1494.0,538.0 1494.0,413.0" fill="none" stroke="#16A085" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="965.0,621.0 965.0,768.0 1248.0,768.0 1248.0,552.0 1453.0,552.0 1453.0,413.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="965.0,621.0 965.0,768.0 1248.0,768.0 1248.0,552.0 1453.0,552.0 1453.0,413.0" fill="none" stroke="#334155" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="161.0,354.0 161.0,262.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="161.0,354.0 161.0,262.0" fill="none" stroke="#334155" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="228.0,354.0 228.0,262.0" fill="none" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="228.0,354.0 228.0,262.0" fill="none" stroke="#0891B2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="66.0" y="165.0" width="216.0" height="102.0" fill="#0F172A" fill-opacity="0.12" rx="8"/>
+<rect x="62.0" y="160.0" width="216.0" height="102.0" fill="#FFFFFF" stroke="#0891B2" stroke-width="2" rx="8" />
+<rect x="62.0" y="160.0" width="216.0" height="26.0" fill="#0891B2" stroke="none" stroke-width="1" rx="8" />
+<rect x="62.0" y="176.0" width="216.0" height="10.0" fill="#0891B2" stroke="none" stroke-width="1" rx="0" />
+<text x="170.0" y="178.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >USB-UART Debug (3.3V)</text>
+<text x="170.0" y="205.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F172A" text-anchor="middle" >115200 8N1 (DEBUG_UART=1)</text>
+<text x="170.0" y="222.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" >PA10 (J6-10) RX unused (TX-only)</text>
+<rect x="135.0" y="238.0" width="52.0" height="18.0" fill="#334155" stroke="none" stroke-width="1" rx="4" />
+<text x="161.0" y="251.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >GND</text>
+<rect x="190.0" y="238.0" width="76.0" height="18.0" fill="#0891B2" stroke="none" stroke-width="1" rx="4" />
+<text x="228.0" y="251.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >RX ← PA9</text>
+<rect x="140.0" y="294.0" width="42.0" height="16.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.2" rx="4" />
+<text x="161.0" y="306.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#0F172A" text-anchor="middle" >GND</text>
+<rect x="196.0" y="294.0" width="64.0" height="16.0" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.2" rx="4" />
+<text x="228.0" y="306.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#0F172A" text-anchor="middle" >UART_TX</text>
+<circle cx="328.5" cy="354.0" r="11.5" fill="#2E86C1" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="328.5" cy="354.0" r="4.2" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="295.0" cy="354.0" r="11.5" fill="#8E44AD" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="295.0" cy="354.0" r="4.2" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="663.5" cy="354.0" r="11.5" fill="#C0392B" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="663.5" cy="354.0" r="4.2" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="630.0" cy="354.0" r="11.5" fill="#D4AC0D" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="630.0" cy="354.0" r="4.2" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="596.5" cy="354.0" r="11.5" fill="#E84393" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="596.5" cy="354.0" r="4.2" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="965.0" cy="354.0" r="11.5" fill="#334155" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="965.0" cy="354.0" r="4.2" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="161.0" cy="354.0" r="11.5" fill="#334155" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="161.0" cy="354.0" r="4.2" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="228.0" cy="354.0" r="11.5" fill="#0891B2" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="228.0" cy="354.0" r="4.2" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="362.0" cy="621.0" r="11.5" fill="#D92B2B" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="362.0" cy="621.0" r="4.2" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="395.5" cy="621.0" r="11.5" fill="#E67E22" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="395.5" cy="621.0" r="4.2" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="295.0" cy="621.0" r="11.5" fill="#16A085" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="295.0" cy="621.0" r="4.2" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="328.5" cy="621.0" r="11.5" fill="#27AE60" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="328.5" cy="621.0" r="4.2" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="965.0" cy="621.0" r="11.5" fill="#334155" stroke="#FFFFFF" stroke-width="2.2"/>
+<circle cx="965.0" cy="621.0" r="4.2" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="1945.0" cy="413.0" r="12.5" fill="#D92B2B" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="1945.0" y="417.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >15</text>
+<circle cx="1945.0" cy="373.0" r="12.5" fill="#E67E22" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="1945.0" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >16</text>
+<circle cx="1904.0" cy="373.0" r="12.5" fill="#2E86C1" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="1904.0" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >18</text>
+<circle cx="1822.0" cy="373.0" r="12.5" fill="#8E44AD" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="1822.0" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >22</text>
+<circle cx="1494.0" cy="413.0" r="12.5" fill="#16A085" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="1494.0" y="417.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >37</text>
+<circle cx="1986.0" cy="413.0" r="12.5" fill="#27AE60" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="1986.0" y="417.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >13</text>
+<circle cx="1658.0" cy="413.0" r="12.5" fill="#C0392B" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="1658.0" y="417.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >29</text>
+<circle cx="2150.0" cy="413.0" r="12.5" fill="#D4AC0D" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="2150.0" y="417.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >5</text>
+<circle cx="1740.0" cy="373.0" r="12.5" fill="#E84393" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="1740.0" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >26</text>
+<circle cx="1986.0" cy="373.0" r="12.5" fill="#334155" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="1986.0" y="377.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >14</text>
+<circle cx="1453.0" cy="413.0" r="12.5" fill="#334155" stroke="#FFFFFF" stroke-width="2.2"/>
+<text x="1453.0" y="417.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >39</text>
+<rect x="1969.2" y="338.0" width="33.6" height="16.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.2" rx="4" />
+<text x="1986.0" y="350.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#0F172A" text-anchor="middle" >GND</text>
+<rect x="1917.4" y="322.0" width="55.2" height="16.0" fill="#FFFFFF" stroke="#E67E22" stroke-width="1.2" rx="4" />
+<text x="1945.0" y="334.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#0F172A" text-anchor="middle" >SD_CMD</text>
+<rect x="1880.0" y="338.0" width="48.0" height="16.0" fill="#FFFFFF" stroke="#2E86C1" stroke-width="1.2" rx="4" />
+<text x="1904.0" y="350.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#0F172A" text-anchor="middle" >SD_D0</text>
+<rect x="1798.0" y="338.0" width="48.0" height="16.0" fill="#FFFFFF" stroke="#8E44AD" stroke-width="1.2" rx="4" />
+<text x="1822.0" y="350.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#0F172A" text-anchor="middle" >SD_D1</text>
+<rect x="1719.6" y="338.0" width="40.8" height="16.0" fill="#FFFFFF" stroke="#E84393" stroke-width="1.2" rx="4" />
+<text x="1740.0" y="350.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#0F172A" text-anchor="middle" >BUSY</text>
+<rect x="2129.6" y="428.0" width="40.8" height="16.0" fill="#1E1B2E" stroke="#D4AC0D" stroke-width="1.2" rx="4" />
+<text x="2150.0" y="440.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >WAKE</text>
+<rect x="1962.0" y="428.0" width="48.0" height="16.0" fill="#1E1B2E" stroke="#27AE60" stroke-width="1.2" rx="4" />
+<text x="1986.0" y="440.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >SD_D3</text>
+<rect x="1917.4" y="446.0" width="55.2" height="16.0" fill="#1E1B2E" stroke="#D92B2B" stroke-width="1.2" rx="4" />
+<text x="1945.0" y="458.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >SD_CLK</text>
+<rect x="1626.8" y="428.0" width="62.4" height="16.0" fill="#1E1B2E" stroke="#C0392B" stroke-width="1.2" rx="4" />
+<text x="1658.0" y="440.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >RESET_N</text>
+<rect x="1470.0" y="428.0" width="48.0" height="16.0" fill="#1E1B2E" stroke="#16A085" stroke-width="1.2" rx="4" />
+<text x="1494.0" y="440.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >SD_D2</text>
+<rect x="1436.2" y="446.0" width="33.6" height="16.0" fill="#1E1B2E" stroke="#334155" stroke-width="1.2" rx="4" />
+<text x="1453.0" y="458.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle" >GND</text>
+<rect x="1087.5" y="154.0" width="195.0" height="20.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" rx="10" />
+<text x="1185.0" y="168.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle" >GND: J5-1 (G) ↔ H4-14</text>
+<rect x="1024.7" y="178.0" width="320.7" height="20.0" fill="#FFFFFF" stroke="#E84393" stroke-width="1.6" rx="10" />
+<text x="1185.0" y="192.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle" >MM_BUSY (Active-HIGH): PB10 ↔ H4-26 (GPIO7)</text>
+<rect x="1079.8" y="202.0" width="210.3" height="20.0" fill="#FFFFFF" stroke="#2E86C1" stroke-width="1.6" rx="10" />
+<text x="1185.0" y="216.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle" >SD_D0: PC8 ↔ H4-18 (GPIO24)</text>
+<rect x="1079.8" y="226.0" width="210.3" height="20.0" fill="#FFFFFF" stroke="#8E44AD" stroke-width="1.6" rx="10" />
+<text x="1185.0" y="240.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle" >SD_D1: PC9 ↔ H4-22 (GPIO25)</text>
+<rect x="1079.8" y="250.0" width="210.3" height="20.0" fill="#FFFFFF" stroke="#D4AC0D" stroke-width="1.6" rx="10" />
+<text x="1185.0" y="264.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle" >MM_WAKE: PB1 → H4-5 (GPIO3)</text>
+<rect x="1076.4" y="274.0" width="217.2" height="20.0" fill="#FFFFFF" stroke="#C0392B" stroke-width="1.6" rx="10" />
+<text x="1185.0" y="288.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle" >RESET_N: PB0 → H4-29 (GPIO5)</text>
+<rect x="1076.4" y="298.0" width="217.2" height="20.0" fill="#FFFFFF" stroke="#E67E22" stroke-width="1.6" rx="10" />
+<text x="1185.0" y="312.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle" >SD_CMD: PD2 ↔ H4-16 (GPIO23)</text>
+<rect x="1073.0" y="500.0" width="224.1" height="20.0" fill="#FFFFFF" stroke="#D92B2B" stroke-width="1.6" rx="10" />
+<text x="1185.0" y="514.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle" >SD_CLK: PC12 → H4-15 (GPIO22)</text>
+<rect x="1076.4" y="524.0" width="217.2" height="20.0" fill="#FFFFFF" stroke="#27AE60" stroke-width="1.6" rx="10" />
+<text x="1185.0" y="538.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle" >SD_D3: PC11 ↔ H4-13 (GPIO27)</text>
+<rect x="1076.4" y="548.0" width="217.2" height="20.0" fill="#FFFFFF" stroke="#16A085" stroke-width="1.6" rx="10" />
+<text x="1185.0" y="562.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle" >SD_D2: PC10 ↔ H4-37 (GPIO26)</text>
+<rect x="1087.5" y="572.0" width="195.0" height="20.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" rx="10" />
+<text x="1185.0" y="586.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A" text-anchor="middle" >GND: J6-1 (G) ↔ H4-39</text>
+<rect x="59.0" y="830.0" width="1270.0" height="622.0" fill="#0F172A" fill-opacity="0.12" rx="10"/>
+<rect x="55.0" y="825.0" width="1270.0" height="622.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" rx="10" />
+<rect x="55.0" y="825.0" width="1270.0" height="44.0" fill="#1E293B" stroke="none" stroke-width="1" rx="10" />
+<rect x="55.0" y="859.0" width="1270.0" height="10.0" fill="#1E293B" stroke="none" stroke-width="1" rx="0" />
+<text x="77.0" y="852.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="start" >Signal</text>
+<text x="205.0" y="852.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="start" >nanoCH32V305 Pin</text>
+<text x="420.0" y="852.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="start" >Target Pin</text>
+<text x="540.0" y="852.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="start" >Target Net / Peripheral</text>
+<text x="770.0" y="852.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="start" >Direction</text>
+<text x="890.0" y="852.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#FFFFFF" text-anchor="start" >Hardware / Resistor Notes</text>
+<rect x="77.0" y="883.0" width="16.0" height="16.0" fill="#D92B2B" stroke="none" stroke-width="1" rx="4" />
+<text x="101.0" y="896.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start" >SD_CLK</text>
+<text x="205.0" y="896.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B" text-anchor="start" >PC12 (C12 / J6-19)</text>
+<text x="420.0" y="896.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#D92B2B" text-anchor="start" >H4 Pin 15</text>
+<text x="540.0" y="896.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >Pi_GPIO22 / MM_SD_CLK</text>
+<text x="770.0" y="896.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start" >CH32 -&gt; MM</text>
+<text x="890.0" y="896.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start" >47R series (R33) on MMECH06; keep short</text>
+<line x1="67.0" y1="916.0" x2="1313.0" y2="916.0" stroke="#E2E8F0" stroke-width="1" />
+<rect x="57.0" y="916.0" width="1266.0" height="47.0" fill="#F8FAFC" stroke="none" stroke-width="1" rx="0" />
+<rect x="77.0" y="930.0" width="16.0" height="16.0" fill="#E67E22" stroke="none" stroke-width="1" rx="4" />
+<text x="101.0" y="943.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start" >SD_CMD</text>
+<text x="205.0" y="943.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B" text-anchor="start" >PD2 (D2 / J6-18)</text>
+<text x="420.0" y="943.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#E67E22" text-anchor="start" >H4 Pin 16</text>
+<text x="540.0" y="943.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >Pi_GPIO23 / MM_SD_CMD</text>
+<text x="770.0" y="943.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start" >Bi-dir</text>
+<text x="890.0" y="943.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start" >47R series (R35) + 47k pull-up (R19)</text>
+<line x1="67.0" y1="963.0" x2="1313.0" y2="963.0" stroke="#E2E8F0" stroke-width="1" />
+<rect x="77.0" y="977.0" width="16.0" height="16.0" fill="#2E86C1" stroke="none" stroke-width="1" rx="4" />
+<text x="101.0" y="990.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start" >SD_D0</text>
+<text x="205.0" y="990.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B" text-anchor="start" >PC8 (C8 / J5-20)</text>
+<text x="420.0" y="990.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#2E86C1" text-anchor="start" >H4 Pin 18</text>
+<text x="540.0" y="990.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >Pi_GPIO24 / MM_SD_D0</text>
+<text x="770.0" y="990.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start" >Bi-dir</text>
+<text x="890.0" y="990.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start" >47R series (R37) + 47k pull-up (R21)</text>
+<line x1="67.0" y1="1010.0" x2="1313.0" y2="1010.0" stroke="#E2E8F0" stroke-width="1" />
+<rect x="57.0" y="1010.0" width="1266.0" height="47.0" fill="#F8FAFC" stroke="none" stroke-width="1" rx="0" />
+<rect x="77.0" y="1024.0" width="16.0" height="16.0" fill="#8E44AD" stroke="none" stroke-width="1" rx="4" />
+<text x="101.0" y="1037.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start" >SD_D1</text>
+<text x="205.0" y="1037.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B" text-anchor="start" >PC9 (C9 / J5-21)</text>
+<text x="420.0" y="1037.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#8E44AD" text-anchor="start" >H4 Pin 22</text>
+<text x="540.0" y="1037.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >Pi_GPIO25 / MM_SD_D1</text>
+<text x="770.0" y="1037.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start" >Bi-dir/IRQ</text>
+<text x="890.0" y="1037.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start" >47R series (R38) + 47k pull-up (R22)</text>
+<line x1="67.0" y1="1057.0" x2="1313.0" y2="1057.0" stroke="#E2E8F0" stroke-width="1" />
+<rect x="77.0" y="1071.0" width="16.0" height="16.0" fill="#16A085" stroke="none" stroke-width="1" rx="4" />
+<text x="101.0" y="1084.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start" >SD_D2</text>
+<text x="205.0" y="1084.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B" text-anchor="start" >PC10 (C10 / J6-21)</text>
+<text x="420.0" y="1084.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#16A085" text-anchor="start" >H4 Pin 37</text>
+<text x="540.0" y="1084.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >Pi_GPIO26 / MM_SD_D2</text>
+<text x="770.0" y="1084.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start" >Bi-dir</text>
+<text x="890.0" y="1084.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start" >47R series (R39) + 47k pull-up (R23)</text>
+<line x1="67.0" y1="1104.0" x2="1313.0" y2="1104.0" stroke="#E2E8F0" stroke-width="1" />
+<rect x="57.0" y="1104.0" width="1266.0" height="47.0" fill="#F8FAFC" stroke="none" stroke-width="1" rx="0" />
+<rect x="77.0" y="1118.0" width="16.0" height="16.0" fill="#27AE60" stroke="none" stroke-width="1" rx="4" />
+<text x="101.0" y="1131.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start" >SD_D3</text>
+<text x="205.0" y="1131.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B" text-anchor="start" >PC11 (C11 / J6-20)</text>
+<text x="420.0" y="1131.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#27AE60" text-anchor="start" >H4 Pin 13</text>
+<text x="540.0" y="1131.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >Pi_GPIO27 / MM_SD_D3</text>
+<text x="770.0" y="1131.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start" >Bi-dir</text>
+<text x="890.0" y="1131.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start" >47R series (R41) + 47k pull-up (R25)</text>
+<line x1="67.0" y1="1151.0" x2="1313.0" y2="1151.0" stroke="#E2E8F0" stroke-width="1" />
+<rect x="77.0" y="1165.0" width="16.0" height="16.0" fill="#C0392B" stroke="none" stroke-width="1" rx="4" />
+<text x="101.0" y="1178.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start" >RESET_N</text>
+<text x="205.0" y="1178.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B" text-anchor="start" >PB0 (B0 / J5-10)</text>
+<text x="420.0" y="1178.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#C0392B" text-anchor="start" >H4 Pin 29</text>
+<text x="540.0" y="1178.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >Pi_GPIO5 / MM_RESET_N</text>
+<text x="770.0" y="1178.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start" >CH32 -&gt; MM</text>
+<text x="890.0" y="1178.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start" >Active-LOW open-drain; 100k R47 + 2.2uF C7</text>
+<line x1="67.0" y1="1198.0" x2="1313.0" y2="1198.0" stroke="#E2E8F0" stroke-width="1" />
+<rect x="57.0" y="1198.0" width="1266.0" height="47.0" fill="#F8FAFC" stroke="none" stroke-width="1" rx="0" />
+<rect x="77.0" y="1212.0" width="16.0" height="16.0" fill="#D4AC0D" stroke="none" stroke-width="1" rx="4" />
+<text x="101.0" y="1225.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start" >MM_WAKE</text>
+<text x="205.0" y="1225.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B" text-anchor="start" >PB1 (B1 / J5-11)</text>
+<text x="420.0" y="1225.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#D4AC0D" text-anchor="start" >H4 Pin 5</text>
+<text x="540.0" y="1225.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >Pi_GPIO3 / MM_WAKE</text>
+<text x="770.0" y="1225.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start" >CH32 -&gt; MM</text>
+<text x="890.0" y="1225.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start" >Push-pull; 10k series (R48); HIGH = awake</text>
+<line x1="67.0" y1="1245.0" x2="1313.0" y2="1245.0" stroke="#E2E8F0" stroke-width="1" />
+<rect x="77.0" y="1259.0" width="16.0" height="16.0" fill="#E84393" stroke="none" stroke-width="1" rx="4" />
+<text x="101.0" y="1272.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start" >MM_BUSY</text>
+<text x="205.0" y="1272.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B" text-anchor="start" >PB10 (B10 / J5-12)</text>
+<text x="420.0" y="1272.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#E84393" text-anchor="start" >H4 Pin 26</text>
+<text x="540.0" y="1272.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >Pi_GPIO7 / MM_GPIO0</text>
+<text x="770.0" y="1272.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start" >MM -&gt; CH32</text>
+<text x="890.0" y="1272.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start" >Active-HIGH (BUSY_LOW=0); 10k R4 pull-down</text>
+<line x1="67.0" y1="1292.0" x2="1313.0" y2="1292.0" stroke="#E2E8F0" stroke-width="1" />
+<rect x="57.0" y="1292.0" width="1266.0" height="47.0" fill="#F8FAFC" stroke="none" stroke-width="1" rx="0" />
+<rect x="77.0" y="1306.0" width="16.0" height="16.0" fill="#334155" stroke="none" stroke-width="1" rx="4" />
+<text x="101.0" y="1319.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start" >GND (1)</text>
+<text x="205.0" y="1319.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B" text-anchor="start" >GND (G / J5-1)</text>
+<text x="420.0" y="1319.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#334155" text-anchor="start" >H4 Pin 14</text>
+<text x="540.0" y="1319.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >GND (H4-14)</text>
+<text x="770.0" y="1319.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start" >Common</text>
+<text x="890.0" y="1319.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start" >Tie common ground; also H4-6,9,20,25,30,34,39</text>
+<line x1="67.0" y1="1339.0" x2="1313.0" y2="1339.0" stroke="#E2E8F0" stroke-width="1" />
+<rect x="77.0" y="1353.0" width="16.0" height="16.0" fill="#334155" stroke="none" stroke-width="1" rx="4" />
+<text x="101.0" y="1366.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start" >GND (2)</text>
+<text x="205.0" y="1366.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B" text-anchor="start" >GND (G / J6-1)</text>
+<text x="420.0" y="1366.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#334155" text-anchor="start" >H4 Pin 39</text>
+<text x="540.0" y="1366.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >GND (H4-39)</text>
+<text x="770.0" y="1366.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start" >Common</text>
+<text x="890.0" y="1366.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start" >Second return path near SDIO lines</text>
+<line x1="67.0" y1="1386.0" x2="1313.0" y2="1386.0" stroke="#E2E8F0" stroke-width="1" />
+<rect x="57.0" y="1386.0" width="1266.0" height="47.0" fill="#ECFEFF" stroke="none" stroke-width="1" rx="0" />
+<rect x="77.0" y="1400.0" width="16.0" height="16.0" fill="#0891B2" stroke="none" stroke-width="1" rx="4" />
+<text x="101.0" y="1413.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F172A" text-anchor="start" >UART1_TX</text>
+<text x="205.0" y="1413.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B" text-anchor="start" >PA9 (A9 / J5-23)</text>
+<text x="420.0" y="1413.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0891B2" text-anchor="start" >UART RX</text>
+<text x="540.0" y="1413.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >3.3V USB-UART Adapter</text>
+<text x="770.0" y="1413.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#475569" text-anchor="start" >CH32 -&gt; Host</text>
+<text x="890.0" y="1413.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#475569" text-anchor="start" >115200 8N1 log (DEBUG_UART=1); GND to J5-25; PA10 RX unused</text>
+<rect x="1369.0" y="1047.0" width="955.0" height="430.0" fill="#0F172A" fill-opacity="0.12" rx="10"/>
+<rect x="1365.0" y="1042.0" width="955.0" height="430.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" rx="10" />
+<rect x="1365.0" y="1042.0" width="955.0" height="42.0" fill="#0F172A" stroke="none" stroke-width="1" rx="10" />
+<rect x="1365.0" y="1074.0" width="955.0" height="10.0" fill="#0F172A" stroke="none" stroke-width="1" rx="0" />
+<text x="1387.0" y="1069.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="start" >MMECH06 Power, Jumpers &amp; Firmware Checklist</text>
+<text x="1389.0" y="1114.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start" >1. MM_BUSY Polarity (Active-HIGH):</text>
+<text x="1401.0" y="1134.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >MMECH06 U2 pin 34 (GPIO_0 / BUSY) has a 10k pull-down (R4) and drives HIGH when busy. Build firmware with</text>
+<text x="1401.0" y="1152.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >default BUSY_LOW=0 (run make without BUSY_LOW=1).</text>
+<text x="1389.0" y="1184.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start" >2. Why PB10 instead of PB2:</text>
+<text x="1401.0" y="1204.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >On nanoCH32V305 v1.1, PB2 (BOOT1) is tied to GND via R2 (10k) and not brought out to J5/J6. PB10 (J5-12,</text>
+<text x="1401.0" y="1222.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >silkscreen B10) sits directly beside PB1 and PB0.</text>
+<text x="1389.0" y="1254.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start" >3. Powering MMECH06 Safely:</text>
+<text x="1401.0" y="1274.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >Power MMECH06 from its own USB-C port J1 (5V). Leave 3V3 disconnected between nanoCH32V305 and MMECH06 H4</text>
+<text x="1401.0" y="1292.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >pins 1/17 (prevents regulator contention &amp; LDO overload).</text>
+<text x="1389.0" y="1324.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start" >4. Required MMECH06 Jumpers:</text>
+<text x="1401.0" y="1344.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >Install H6 jumper (VDD_3V3 -&gt; VDDIO) and all 3 J2 jumpers (VDDIO, VBAT, VFEM). Leave H2 open (default 3.3V</text>
+<text x="1401.0" y="1362.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >VFEM). Attach antenna to SMA H7 before TX.</text>
+<text x="1389.0" y="1394.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A" text-anchor="start" >5. USB &amp; Signal Integrity:</text>
+<text x="1401.0" y="1414.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >Plug Linux host into nanoCH32V305 USB2-HS (J1, bottom USB-C). Keep SDIO wires short (&lt; 10 cm) with both</text>
+<text x="1401.0" y="1432.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="start" >GND returns connected before enabling SDIO_HS=1 (48 MHz).</text>
+</svg>
