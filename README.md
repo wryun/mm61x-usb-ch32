@@ -1,6 +1,29 @@
 # ch32-usb-morse
 
-Standalone USB 2.0 High-Speed to SDIO bridge firmware for **nanoCH32V305** (`CH32V305RBT6`) emulating the **Morse Micro USB protocol (`0x325b:0x6100`)** so the out-of-tree `morse` Linux driver (`morse_driver/usb.c`) can drive an **MM6108** Wi-Fi HaLow chip directly over USB with full `MM_WAKE` / `MM_BUSY` powersave and USB remote wakeup.
+USB to SDIO bridge for MM6108 using a CH32V305RBT6 (with specific guidance for **nanoCH32V305**).
+
+This works by emulating the **Morse Micro USB protocol** so morse_driver can interact with
+an **MM6108** the same way it interacts with an **MM8108**.
+
+**WARNING: This is vibe-coded and has had limited testing. In particular, I think powersave isn't working properly.**
+
+Requires a minor patch to morse_driver:
+```
+diff --git a/usb.c b/usb.c
+index fe915f4..20310ef 100644
+--- a/usb.c
++++ b/usb.c
+@@ -108,6 +108,9 @@ struct morse_usb_command {
+
+ /* table of devices that work with this driver */
+ static const struct usb_device_id morse_usb_table[] = {
++       {
++        USB_DEVICE(MORSE_VENDOR_ID, MORSE_MM610X_PRODUCT_ID),
++        .driver_info = (unsigned long)&mm61xx_chip_series },
+        {
+         USB_DEVICE(MORSE_VENDOR_ID, MORSE_MM810X_PRODUCT_ID),
+         .driver_info = (unsigned long)&mm81xx_chip_series },
+```
 
 ## Hardware Connections (`nanoCH32V305 v1.1`)
 
@@ -34,7 +57,3 @@ make clean-uml                    # Remove UML kernel and test artifacts
 make flash-isp                    # Flash via wchisp
 make flash-swd                    # Flash via minichlink
 ```
-
-## Host Driver (`../morse_driver`)
-
-`morse_driver/usb.c` includes `{ USB_DEVICE(0x325b, 0x6100), .driver_info = (unsigned long)&mm61xx_chip_series }`. Build `morse.ko` with `CONFIG_MORSE_USB=y`.
