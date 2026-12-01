@@ -1,5 +1,9 @@
 /*
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
  * Hardware-independent Morse Micro USB protocol state machine.
+ * Derived from MorseMicro/morse_driver (usb.c, Copyright 2022-2024 Morse Micro,
+ * GPL-2.0-or-later).
  */
 
 #include "morse_usb_proto.h"

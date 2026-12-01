@@ -34,10 +34,8 @@ static void systick_configure(uint32_t hclk_hz)
 {
 	SysTick->CTLR = 0U;
 	SysTick->SR = 0U;
-	SysTick->CNTH = 0U;
-	SysTick->CNTL = 0U;
-	SysTick->CMPH = 0U;
-	SysTick->CMPL = (hclk_hz / 1000U) - 1U;
+	SysTick->CNT = 0ULL;
+	SysTick->CMP = (uint64_t)((hclk_hz / 1000U) - 1U);
 	/* STE (bit 0) | STIE (bit 1) | STCLK=HCLK (bit 2) | STRE auto-reload (bit 3) */
 	SysTick->CTLR = 0xFU;
 }
@@ -160,16 +158,21 @@ void board_delay_ms(uint32_t ms)
 	}
 }
 
+static inline uint32_t systick_cntl(void)
+{
+	return *(volatile const uint32_t *)&SysTick->CNT;
+}
+
 void board_delay_us(uint32_t us)
 {
 	/* SysTick up-counts 0..reload-1 at g_hclk_hz and wraps every 1 ms. */
 	uint32_t ticks_per_us = g_hclk_hz / 1000000U;
 	uint32_t reload = g_hclk_hz / 1000U;
 	uint32_t remaining = us * ticks_per_us;
-	uint32_t prev = SysTick->CNTL;
+	uint32_t prev = systick_cntl();
 
 	while (remaining > 0U) {
-		uint32_t now = SysTick->CNTL;
+		uint32_t now = systick_cntl();
 		uint32_t delta = (now >= prev) ? (now - prev) : (reload - prev + now);
 		if (delta >= remaining) {
 			break;

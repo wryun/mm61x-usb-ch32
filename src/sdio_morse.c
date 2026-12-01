@@ -1,10 +1,15 @@
 /*
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
  * Autonomous MM6108 SDIO bus layer.
  *
  * Implements SDIO enumeration (CMD0/CMD5/CMD3/CMD7/CMD52), cached Func1/Func2
  * 64 KiB address windows, CMD53 block+byte transfers (with DCTRL2 or power-of-2
  * fallback), MM6108 bus_double_read recovery, digital reset snooping, and
  * MM_WAKE / MM_BUSY deep sleep / warm wake control.
+ *
+ * Derived from MorseMicro/morse_driver (sdio.c, Copyright 2017-2023 Morse Micro,
+ * GPL-2.0-or-later).
  */
 
 #include "sdio_morse.h"

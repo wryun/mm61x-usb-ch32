@@ -1,6 +1,12 @@
 /*
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
  * USB 2.0 descriptors emulating the Morse Micro USB interface for MM6108.
  * VID 0x325b, PID 0x6100, EP1 IN (Interrupt 8B), EP2 OUT (Bulk), EP2 IN (Bulk).
+ *
+ * Interface/endpoint layout derived from MorseMicro/morse_driver (usb.c,
+ * Copyright 2022-2024 Morse Micro, GPL-2.0-or-later), using TinyUSB (MIT)
+ * descriptor definitions and callbacks.
  */
 
 #include <stdint.h>

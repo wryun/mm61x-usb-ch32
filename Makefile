@@ -1,5 +1,6 @@
 PREFIX       ?= riscv64-unknown-elf-
-TINYUSB_DIR  ?= ../tinyusb
+CH32FUN_DIR  ?= third_party/ch32fun
+TINYUSB_DIR  ?= third_party/tinyusb
 LINUX_DIR    ?= ../linux
 MORSE_DIR    ?= ../morse_driver
 SDIO_HS      ?= 0
@@ -34,11 +35,11 @@ DEFS := -DCFG_TUSB_MCU=OPT_MCU_CH32V307 \
         -DBOARD_BUSY_ACTIVE_LOW=$(BUSY_LOW)
 
 COMMON_CFLAGS := $(ARCH_FLAGS) -Os -flto -ffunction-sections -fdata-sections \
-                 -fno-tree-loop-distribute-patterns -g \
-                 -Isrc -I$(TINYUSB_DIR)/src -isystem /usr/include/newlib \
-                 $(DEFS)
+                 -ffreestanding -fno-tree-loop-distribute-patterns -g \
+                 -Isrc -isystem src/freestanding_inc -isystem $(CH32FUN_DIR)/ch32fun \
+                 -I$(TINYUSB_DIR)/src $(DEFS)
 
-LDFLAGS := $(ARCH_FLAGS) -Os -flto -T ld/ch32v305rbt6.ld \
+LDFLAGS := $(ARCH_FLAGS) -Os -flto -T $(BUILD)/ch32v305rbt6.ld \
            -nostdlib -nostartfiles \
            -Wl,--gc-sections -Wl,--print-memory-usage \
            -Wl,-Map=$(BUILD)/$(TARGET).map
@@ -52,11 +53,9 @@ APP_SRCS := \
 	src/morse_usb_proto.c \
 	src/sdio_hal.c \
 	src/sdio_morse.c \
+	src/startup_ch32v305.c \
 	src/usb_descriptors.c \
 	src/usb_morse.c
-
-ASM_SRCS := \
-	src/startup_ch32v305.S
 
 TUSB_SRCS := \
 	$(TINYUSB_DIR)/src/tusb.c \
@@ -65,10 +64,9 @@ TUSB_SRCS := \
 	$(TINYUSB_DIR)/src/portable/wch/usbhs_v1/dcd_wch_usbhs_v1.c
 
 APP_OBJS  := $(patsubst src/%.c,$(OBJ_DIR)/app/%.o,$(APP_SRCS))
-ASM_OBJS  := $(patsubst src/%.S,$(OBJ_DIR)/app/%.o,$(ASM_SRCS))
 TUSB_OBJS := $(patsubst $(TINYUSB_DIR)/src/%.c,$(OBJ_DIR)/tinyusb/%.o,$(TUSB_SRCS))
 
-ALL_OBJS  := $(APP_OBJS) $(ASM_OBJS) $(TUSB_OBJS)
+ALL_OBJS  := $(APP_OBJS) $(TUSB_OBJS)
 DEPS      := $(ALL_OBJS:.o=.d)
 
 ELF := $(BUILD)/$(TARGET).elf
@@ -80,9 +78,13 @@ LST := $(BUILD)/$(TARGET).lst
 
 all: $(ELF) $(BIN) $(HEX)
 
-$(ELF): $(ALL_OBJS) ld/ch32v305rbt6.ld
+$(BUILD)/ch32v305rbt6.ld: $(CH32FUN_DIR)/ch32fun/ch32fun.ld
 	@mkdir -p $(dir $@)
-	$(CC) $(ALL_OBJS) $(LDFLAGS) -lgcc -o $@
+	$(CC) -E -P -x c -DTARGET_MCU_LD=3 -DMCU_PACKAGE=2 $< -o $@
+
+$(ELF): $(ALL_OBJS) $(BUILD)/ch32v305rbt6.ld
+	@mkdir -p $(dir $@)
+	$(CC) $(ALL_OBJS) $(LDFLAGS) -o $@
 	$(SIZE) $@
 
 $(BIN): $(ELF)
@@ -96,15 +98,15 @@ $(LST): $(ELF)
 
 $(OBJ_DIR)/app/mini_libc.o: src/mini_libc.c
 	@mkdir -p $(dir $@)
-	$(CC) -std=c11 $(COMMON_CFLAGS) $(WARN_APP) -fno-lto -fno-builtin -MMD -MP -c $< -o $@
+	$(CC) -std=gnu11 $(COMMON_CFLAGS) $(WARN_APP) -fno-lto -fno-builtin -MMD -MP -c $< -o $@
+
+$(OBJ_DIR)/app/startup_ch32v305.o: src/startup_ch32v305.c
+	@mkdir -p $(dir $@)
+	$(CC) -std=gnu11 $(COMMON_CFLAGS) $(WARN_APP) -fno-lto -MMD -MP -c $< -o $@
 
 $(OBJ_DIR)/app/%.o: src/%.c
 	@mkdir -p $(dir $@)
-	$(CC) -std=c11 $(COMMON_CFLAGS) $(WARN_APP) -MMD -MP -c $< -o $@
-
-$(OBJ_DIR)/app/%.o: src/%.S
-	@mkdir -p $(dir $@)
-	$(CC) $(ARCH_FLAGS) -x assembler-with-cpp -g -MMD -MP -c $< -o $@
+	$(CC) -std=gnu11 $(COMMON_CFLAGS) $(WARN_APP) -MMD -MP -c $< -o $@
 
 $(OBJ_DIR)/tinyusb/%.o: $(TINYUSB_DIR)/src/%.c
 	@mkdir -p $(dir $@)
@@ -162,6 +164,7 @@ flash-swd: $(BIN)
 
 clean:
 	rm -rf $(OBJ_DIR) $(ELF) $(BIN) $(HEX) $(LST) $(BUILD)/$(TARGET).map \
+		$(BUILD)/ch32v305rbt6.ld \
 		$(BUILD)/test_morse_usb_proto $(BUILD)/test_usb_descriptors \
 		$(BUILD)/test_sdio_hal_math $(BUILD)/test_led_logic \
 		$(BUILD)/uml/uml_morse_init $(BUILD)/uml/initramfs.cpio

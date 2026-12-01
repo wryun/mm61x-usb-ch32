@@ -1,4 +1,6 @@
 /*
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
  * Minimal freestanding C library functions and UART debug logger.
  * Compiled with -fno-builtin -fno-tree-loop-distribute-patterns so GCC
  * never rewrites loops into recursive calls to memcpy/memset.

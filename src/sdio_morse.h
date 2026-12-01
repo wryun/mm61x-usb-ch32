@@ -1,6 +1,10 @@
 /*
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
  * Autonomous MM6108 SDIO bus layer (card init, 64 KiB window cache,
  * CMD52/CMD53 transfer, bus_double_read workaround, and MM_WAKE/MM_BUSY sleep/wake).
+ * Register layout and bus protocol derived from MorseMicro/morse_driver (sdio.c,
+ * Copyright 2017-2023 Morse Micro, GPL-2.0-or-later).
  */
 
 #ifndef SDIO_MORSE_H_

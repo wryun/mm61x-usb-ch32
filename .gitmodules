@@ -1,0 +1,6 @@
+[submodule "third_party/ch32fun"]
+	path = third_party/ch32fun
+	url = https://github.com/cnlohr/ch32fun.git
+[submodule "third_party/tinyusb"]
+	path = third_party/tinyusb
+	url = https://github.com/hathach/tinyusb.git

@@ -82,10 +82,10 @@ void sdio_hal_init(sdio_irq_cb_t irq_cb, void *irq_ctx)
 	SDIO->ICR = 0xFFFFFFFFU;
 
 	/* Probe WCH DCTRL2 RANDOM_LEN_EN support on this silicon lot */
-	SDIO->DCTRL2 = SDIO_DCTRL2_RANDOM_LEN_EN | 12U;
-	g_has_dctrl2 = ((SDIO->DCTRL2 & (SDIO_DCTRL2_RANDOM_LEN_EN | SDIO_DCTRL2_DBLOCKSIZE2_MASK)) ==
+	SDIO_DCTRL2 = SDIO_DCTRL2_RANDOM_LEN_EN | 12U;
+	g_has_dctrl2 = ((SDIO_DCTRL2 & (SDIO_DCTRL2_RANDOM_LEN_EN | SDIO_DCTRL2_DBLOCKSIZE2_MASK)) ==
 			(SDIO_DCTRL2_RANDOM_LEN_EN | 12U));
-	SDIO->DCTRL2 = 0U;
+	SDIO_DCTRL2 = 0U;
 
 	NVIC_EnableIRQ(SDIO_IRQn);
 }
@@ -241,7 +241,7 @@ static uint32_t encode_dctrl_blksz(uint16_t blksz)
 	uint32_t dctrl2 = 0U;
 
 	sdio_encode_blksz_regs(blksz, &dctrl_blksz, &dctrl2);
-	SDIO->DCTRL2 = dctrl2;
+	SDIO_DCTRL2 = dctrl2;
 	return dctrl_blksz;
 }
 
@@ -307,7 +307,7 @@ static int hal_cmd53_read(void *ctx, uint32_t arg, uint16_t blksz,
 	if (cmd_err != SDIO_OK) {
 		dma2_ch4_stop();
 		SDIO->DCTRL = SDIO_DCTRL_SDIOEN;
-		SDIO->DCTRL2 = 0U;
+		SDIO_DCTRL2 = 0U;
 		SDIO->ICR = SDIO_DATA_FLAGS_MASK;
 		return cmd_err;
 	}
@@ -361,7 +361,7 @@ static int hal_cmd53_read(void *ctx, uint32_t arg, uint16_t blksz,
 
 	dma2_ch4_stop();
 	SDIO->DCTRL = SDIO_DCTRL_SDIOEN;
-	SDIO->DCTRL2 = 0U;
+	SDIO_DCTRL2 = 0U;
 	SDIO->ICR = SDIO_DATA_FLAGS_MASK;
 
 	if ((sta & err_mask) != 0U) {
@@ -480,7 +480,7 @@ static int hal_cmd53_write(void *ctx, uint32_t arg, uint16_t blksz,
 
 	dma2_ch4_stop();
 	SDIO->DCTRL = SDIO_DCTRL_SDIOEN;
-	SDIO->DCTRL2 = 0U;
+	SDIO_DCTRL2 = 0U;
 	SDIO->ICR = SDIO_DATA_FLAGS_MASK;
 
 	if ((sta & err_mask) != 0U) {
