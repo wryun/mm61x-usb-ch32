@@ -29,6 +29,10 @@ extern "C" {
 
 #define REMOTE_WAKEUP_DEBOUNCE_MS 50U
 
+#ifndef MORSE_USB_LED_MIN_XFER_LEN
+#define MORSE_USB_LED_MIN_XFER_LEN 4U
+#endif
+
 typedef struct {
 	bool (*arm_bulk_out)(void *ctx, uint8_t *buf, uint16_t len);
 	bool (*send_bulk_in)(void *ctx, const uint8_t *buf, uint16_t len);
@@ -68,6 +72,7 @@ typedef struct {
 	bool irq_awaiting_host_ack;
 	bool pending_async_wake_irq;
 	bool has_remote_wake_ts;
+	bool first_read_logged;
 	uint32_t last_remote_wake_ms;
 
 	uint32_t cmd_addr;

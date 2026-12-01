@@ -35,6 +35,10 @@ typedef enum {
 #define LED_ERROR_HOLD_MS             600U
 #define LED_IRQ_HOLD_MS               30U
 
+#ifndef LED_ACT_MIN_WINDOW_BYTES
+#define LED_ACT_MIN_WINDOW_BYTES      256U
+#endif
+
 typedef struct {
 	bool     usb_configured;
 	bool     usb_suspended;

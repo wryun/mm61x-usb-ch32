@@ -487,12 +487,16 @@ static void test_basic_rw_and_dctrl2(bool has_dctrl2, bool enable_hs)
 	host_read(&m, 0x10054d40U, reg_r, 4U);
 	assert(m.cmd52_window_writes == prev_writes);
 
-	/* Unaligned 3-byte write & read via CMD52 */
+	/* Unaligned 3-byte write & read via CMD52 (<= 4B register/small accesses ignored by LED stats) */
+	assert(p.stat_tx_bytes == 0U);
+	assert(p.stat_rx_bytes == 0U);
 	uint8_t u_w[3] = { 0xAA, 0xBB, 0xCC };
 	uint8_t u_r[3] = { 0 };
 	host_write(&m, 0x80100001U, u_w, 3U);
 	host_read(&m, 0x80100001U, u_r, 3U);
 	assert(memcmp(u_w, u_r, 3U) == 0);
+	assert(p.stat_tx_bytes == 0U);
+	assert(p.stat_rx_bytes == 0U);
 
 	/* Non-power-of-2 4-byte-aligned transfer (12 bytes) */
 	uint8_t np2_w[12];
@@ -503,6 +507,8 @@ static void test_basic_rw_and_dctrl2(bool has_dctrl2, bool enable_hs)
 	host_write(&m, 0x80100100U, np2_w, sizeof(np2_w));
 	host_read(&m, 0x80100100U, np2_r, sizeof(np2_r));
 	assert(memcmp(np2_w, np2_r, sizeof(np2_w)) == 0);
+	assert(p.stat_tx_bytes == sizeof(np2_w));
+	assert(p.stat_rx_bytes == sizeof(np2_r));
 	if (has_dctrl2) {
 		assert(m.non_pow2_cmd53_seen > 0U);
 	} else {

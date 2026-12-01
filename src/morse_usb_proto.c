@@ -86,6 +86,7 @@ void morse_usb_proto_on_usb_reset(morse_usb_proto_t *ctx)
 	ctx->irq_awaiting_host_ack = false;
 	ctx->pending_async_wake_irq = false;
 	ctx->has_remote_wake_ts = false;
+	ctx->first_read_logged = false;
 	ctx->state = MORSE_PROTO_UNCONFIGURED;
 
 	/* Hard reset attached MM6108 so it re-enumerates cleanly on next config */
@@ -293,8 +294,11 @@ void morse_usb_proto_poll(morse_usb_proto_t *ctx)
 			ctx->stat_sdio_errors++;
 			memset(ctx->xfer_buf, 0, ctx->cmd_len);
 		} else {
-			ctx->stat_rx_bytes += ctx->cmd_len;
-			if (ctx->stat_rx_bytes == 4U && ctx->cmd_len == 4U) {
+			if (ctx->cmd_len > MORSE_USB_LED_MIN_XFER_LEN) {
+				ctx->stat_rx_bytes += ctx->cmd_len;
+			}
+			if (!ctx->first_read_logged && ctx->cmd_len == 4U) {
+				ctx->first_read_logged = true;
 				dbg_printf("usb: first READ addr=%08x -> %08x\n",
 					   (unsigned int)ctx->cmd_addr,
 					   (unsigned int)read_le32(ctx->xfer_buf));
@@ -325,7 +329,9 @@ void morse_usb_proto_poll(morse_usb_proto_t *ctx)
 				   (unsigned int)(ctx->sdio.card_ready ? 1U : 0U));
 			ctx->stat_sdio_errors++;
 		} else {
-			ctx->stat_tx_bytes += ctx->cmd_len;
+			if (ctx->cmd_len > MORSE_USB_LED_MIN_XFER_LEN) {
+				ctx->stat_tx_bytes += ctx->cmd_len;
+			}
 		}
 		maybe_recheck_sdio_irq(ctx);
 		arm_cmd_out(ctx);

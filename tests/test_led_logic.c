@@ -140,8 +140,12 @@ static void test_sdio_mode(void)
 	led_logic_tick(&ctrl, &snap, now);
 	assert(led_logic_eval(&ctrl, LED_MODE_SDIO, LED_FLAG_ACT_WINK | LED_FLAG_ERR_BLIP));
 
-	/* ACT_WINK winks OFF on tx_bytes or rx_bytes */
+	/* ACT_WINK ignores sub-threshold traffic and winks OFF once window reaches floor */
 	snap.rx_bytes += 64U;
+	step_1ms(&ctrl, &snap, &now, 1U);
+	assert(led_logic_eval(&ctrl, LED_MODE_SDIO, LED_FLAG_ACT_WINK));
+
+	snap.rx_bytes += LED_ACT_MIN_WINDOW_BYTES;
 	step_1ms(&ctrl, &snap, &now, 1U);
 	assert(!led_logic_eval(&ctrl, LED_MODE_SDIO, LED_FLAG_ACT_WINK));
 	step_1ms(&ctrl, &snap, &now, LED_ACT_HOLD_MS);
@@ -210,7 +214,7 @@ static void test_rate_scaled_blinking_and_wraparound(void)
 	assert(led_rate_half_period_ms(4194304U) == 25U);
 	assert(led_rate_half_period_ms(50000000U) == 25U);
 
-	/* 2) Idle -> OFF; single 64-byte packet -> ON for 45 ms -> OFF, no ghost blink */
+	/* 2) Idle -> OFF; sub-threshold 64B stays OFF; >= floor burst -> ON for 45 ms -> OFF */
 	led_ctrl_t ctrl;
 	led_snapshot_t snap;
 	memset(&snap, 0, sizeof(snap));
@@ -222,6 +226,11 @@ static void test_rate_scaled_blinking_and_wraparound(void)
 
 	snap.tx_bytes += 64U;
 	step_1ms(&ctrl, &snap, &now, 1U); /* now = 101 */
+	assert(!led_logic_eval(&ctrl, LED_MODE_ACT, LED_FLAG_NONE));
+	assert(!led_logic_eval(&ctrl, LED_MODE_TX, LED_FLAG_NONE));
+
+	snap.tx_bytes += LED_ACT_MIN_WINDOW_BYTES;
+	step_1ms(&ctrl, &snap, &now, 1U); /* now = 102 */
 	assert(led_logic_eval(&ctrl, LED_MODE_ACT, LED_FLAG_NONE));
 	assert(led_logic_eval(&ctrl, LED_MODE_TX, LED_FLAG_NONE));
 	assert(!led_logic_eval(&ctrl, LED_MODE_RX, LED_FLAG_NONE));
@@ -254,8 +263,8 @@ static void test_rate_scaled_blinking_and_wraparound(void)
 		assert(!led_logic_eval(&ctrl, LED_MODE_ACT, LED_FLAG_NONE));
 	}
 
-	/* 4) Sustained throughput scaling: ~2 KiB/s < ~100 KiB/s < ~8 MiB/s capped at 20 Hz */
-	uint32_t tog_low  = measure_toggles_2s(2U, LED_MODE_ACT);
+	/* 4) Sustained throughput scaling: ~3 KiB/s < ~100 KiB/s < ~8 MiB/s capped at 20 Hz */
+	uint32_t tog_low  = measure_toggles_2s(3U, LED_MODE_ACT);
 	uint32_t tog_med  = measure_toggles_2s(100U, LED_MODE_ACT);
 	uint32_t tog_high = measure_toggles_2s(8192U, LED_MODE_ACT);
 	uint32_t tog_max  = measure_toggles_2s(32768U, LED_MODE_ACT);
@@ -302,7 +311,12 @@ static void test_rate_scaled_blinking_and_wraparound(void)
 	assert(!led_logic_eval(&ctrl, LED_MODE_TX, LED_FLAG_NONE));
 
 	/* Overflow rx_bytes too while TX stays idle */
-	snap.rx_bytes += 64U;
+	snap.rx_bytes += 64U; /* wraps past 0xFFFFFFFF, below window floor */
+	step_1ms(&ctrl, &snap, &now, 1U);
+	assert(!led_logic_eval(&ctrl, LED_MODE_RX, LED_FLAG_NONE));
+	assert(!led_logic_eval(&ctrl, LED_MODE_TX, LED_FLAG_NONE));
+
+	snap.rx_bytes += LED_ACT_MIN_WINDOW_BYTES;
 	step_1ms(&ctrl, &snap, &now, 1U);
 	assert(led_logic_eval(&ctrl, LED_MODE_RX, LED_FLAG_NONE));
 	assert(!led_logic_eval(&ctrl, LED_MODE_TX, LED_FLAG_NONE));

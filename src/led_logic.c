@@ -52,8 +52,9 @@ static void rate_chan_update(led_rate_chan_t *ch, uint32_t counter, uint32_t dt_
 	uint32_t cur_bps = ch->win_bytes << 3;
 	uint32_t eff_bps = (cur_bps > ch->last_win_bps) ? cur_bps : ch->last_win_bps;
 	uint32_t half_period = led_rate_half_period_ms(eff_bps);
+	bool active_delta = (delta > 0U) && (eff_bps >= (LED_ACT_MIN_WINDOW_BYTES << 3));
 
-	if (delta > 0U) {
+	if (active_delta) {
 		if (ch->active_hold_ms == 0U) {
 			ch->blink_on = true;
 			ch->phase_ms = 0U;
