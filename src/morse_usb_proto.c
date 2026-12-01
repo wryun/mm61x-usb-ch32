@@ -312,7 +312,13 @@ void morse_usb_proto_poll(morse_usb_proto_t *ctx)
 
 	case MORSE_PROTO_EXEC_WRITE: {
 		sdio_morse_wake(&ctx->sdio);
+		uint32_t prev_resets = ctx->sdio.hard_reset_count;
 		int err = sdio_morse_write(&ctx->sdio, ctx->cmd_addr, ctx->xfer_buf, ctx->cmd_len);
+		if (ctx->sdio.hard_reset_count != prev_resets) {
+			ctx->sdio_irq_pending = false;
+			ctx->irq_awaiting_host_ack = false;
+			ctx->pending_async_wake_irq = false;
+		}
 		if (err != SDIO_OK) {
 			dbg_printf("usb: WRITE addr=%08x len=%u err=%d ready=%u\n",
 				   (unsigned int)ctx->cmd_addr, (unsigned int)ctx->cmd_len, err,

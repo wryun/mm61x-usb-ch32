@@ -46,6 +46,39 @@ static void apply_clkcr(bool clken)
 	sdio_clkcr_delay();
 }
 
+static void dma2_ch4_stop(void)
+{
+	DMA2_Channel4->CFGR = 0U;
+	DMA2->INTFCR = DMA2_FLAG_GIF4 | DMA2_FLAG_TCIF4 | DMA2_FLAG_HTIF4 | DMA2_FLAG_TEIF4;
+}
+
+static void sdio_recover_cpsm(bool hard_bounce)
+{
+	SDIO->CMD = 0U;
+	for (uint32_t i = 0U; i < 10000U && (SDIO->STA & SDIO_STA_CMDACT) != 0U; i++) {
+	}
+	board_delay_us(10U);
+	SDIO->ICR = SDIO_CMD_FLAGS_MASK;
+
+	if (hard_bounce && g_powered) {
+		uint32_t saved_mask = SDIO->MASK;
+
+		SDIO->MASK = 0U;
+		SDIO->CMD = 0U;
+		SDIO->DCTRL = 0U;
+		SDIO_DCTRL2 = 0U;
+		sdio_clkcr_delay();
+		apply_clkcr(false);
+		SDIO->POWER = SDIO_POWER_OFF;
+		board_delay_us(10U);
+		SDIO->POWER = SDIO_POWER_ON;
+		apply_clkcr(true);
+		SDIO->DCTRL = SDIO_DCTRL_SDIOEN;
+		SDIO->ICR = SDIO_CMD_FLAGS_MASK | SDIO_DATA_FLAGS_MASK | SDIO_STA_SDIOIT;
+		SDIO->MASK = saved_mask;
+	}
+}
+
 __attribute__((interrupt, used)) void SDIO_IRQHandler(void)
 {
 	if ((SDIO->STA & SDIO_STA_SDIOIT) != 0U) {
@@ -75,8 +108,10 @@ void sdio_hal_init(sdio_irq_cb_t irq_cb, void *irq_ctx)
 	gpio_config_pin(GPIOC, 12U, GPIO_MODE_AF_PP_50M);
 	gpio_config_pin(GPIOD, 2U, GPIO_MODE_AF_PP_50M);
 
+	dma2_ch4_stop();
 	SDIO->POWER = SDIO_POWER_OFF;
 	SDIO->CLKCR = 0U;
+	SDIO->CMD = 0U;
 	SDIO->DCTRL = 0U;
 	SDIO->MASK = 0U;
 	SDIO->ICR = 0xFFFFFFFFU;
@@ -138,7 +173,11 @@ static void hal_set_power(void *ctx, bool on)
 		SDIO->MASK = SDIO_STA_SDIOIT;
 	} else {
 		SDIO->MASK = 0U;
+		dma2_ch4_stop();
+		SDIO->CMD = 0U;
 		SDIO->DCTRL = 0U;
+		SDIO_DCTRL2 = 0U;
+		sdio_clkcr_delay();
 		apply_clkcr(false);
 		SDIO->POWER = SDIO_POWER_OFF;
 		SDIO->ICR = SDIO_CMD_FLAGS_MASK | SDIO_DATA_FLAGS_MASK | SDIO_STA_SDIOIT;
@@ -216,16 +255,25 @@ static int hal_send_cmd(void *ctx, uint8_t cmd_idx, uint32_t arg,
 
 	SDIO->ICR = SDIO_CMD_FLAGS_MASK;
 
-	if ((sta & wait_mask) == 0U || (sta & SDIO_STA_CTIMEOUT) != 0U) {
+	if ((sta & wait_mask) == 0U) {
 		dbg_printf("sdio: CMD%u arg=%08x err=%d STA=%08x RESP1=%08x\n",
 			   (unsigned int)cmd_idx, (unsigned int)arg,
 			   SDIO_ERR_CMD_TIMEOUT, (unsigned int)sta, (unsigned int)SDIO->RESP1);
+		sdio_recover_cpsm(true);
+		return SDIO_ERR_CMD_TIMEOUT;
+	}
+	if ((sta & SDIO_STA_CTIMEOUT) != 0U) {
+		dbg_printf("sdio: CMD%u arg=%08x err=%d STA=%08x RESP1=%08x\n",
+			   (unsigned int)cmd_idx, (unsigned int)arg,
+			   SDIO_ERR_CMD_TIMEOUT, (unsigned int)sta, (unsigned int)SDIO->RESP1);
+		sdio_recover_cpsm(false);
 		return SDIO_ERR_CMD_TIMEOUT;
 	}
 	if ((sta & SDIO_STA_CCRCFAIL) != 0U && resp_type == SDIO_RESP_SHORT_CRC) {
 		dbg_printf("sdio: CMD%u arg=%08x err=%d STA=%08x RESP1=%08x\n",
 			   (unsigned int)cmd_idx, (unsigned int)arg,
 			   SDIO_ERR_CMD_CRC, (unsigned int)sta, (unsigned int)SDIO->RESP1);
+		sdio_recover_cpsm(false);
 		return SDIO_ERR_CMD_CRC;
 	}
 
@@ -258,12 +306,6 @@ static void dma2_ch4_start(void *buf, uint32_t word_count, bool mem_to_periph)
 			      DMA_CFGR_MINC |
 			      (mem_to_periph ? DMA_CFGR_DIR_M2P : 0U) |
 			      DMA_CFGR_EN;
-}
-
-static void dma2_ch4_stop(void)
-{
-	DMA2_Channel4->CFGR = 0U;
-	DMA2->INTFCR = DMA2_FLAG_GIF4 | DMA2_FLAG_TCIF4 | DMA2_FLAG_HTIF4 | DMA2_FLAG_TEIF4;
 }
 
 static int map_data_error(uint32_t sta)
@@ -308,6 +350,7 @@ static int hal_cmd53_read(void *ctx, uint32_t arg, uint16_t blksz,
 		dma2_ch4_stop();
 		SDIO->DCTRL = SDIO_DCTRL_SDIOEN;
 		SDIO_DCTRL2 = 0U;
+		sdio_clkcr_delay();
 		SDIO->ICR = SDIO_DATA_FLAGS_MASK;
 		return cmd_err;
 	}
@@ -362,6 +405,7 @@ static int hal_cmd53_read(void *ctx, uint32_t arg, uint16_t blksz,
 	dma2_ch4_stop();
 	SDIO->DCTRL = SDIO_DCTRL_SDIOEN;
 	SDIO_DCTRL2 = 0U;
+	sdio_clkcr_delay();
 	SDIO->ICR = SDIO_DATA_FLAGS_MASK;
 
 	if ((sta & err_mask) != 0U) {
@@ -481,6 +525,7 @@ static int hal_cmd53_write(void *ctx, uint32_t arg, uint16_t blksz,
 	dma2_ch4_stop();
 	SDIO->DCTRL = SDIO_DCTRL_SDIOEN;
 	SDIO_DCTRL2 = 0U;
+	sdio_clkcr_delay();
 	SDIO->ICR = SDIO_DATA_FLAGS_MASK;
 
 	if ((sta & err_mask) != 0U) {

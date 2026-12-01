@@ -51,6 +51,7 @@ typedef struct {
 	uint32_t rca;
 	uint32_t func1_base;
 	uint32_t func2_base;
+	uint32_t hard_reset_count;
 } sdio_morse_t;
 
 void sdio_morse_init(sdio_morse_t *sm, const sdio_hal_ops_t *hal, void *hal_ctx, bool enable_hs);

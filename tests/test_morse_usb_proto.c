@@ -44,11 +44,14 @@ typedef struct {
 
 	/* Fault injection / telemetry */
 	int inject_cmd52_timeout_count;
+	int inject_cmd53_err_once;
 	bool inject_double_read_once;
 	uint32_t cmd52_window_writes;
 	uint32_t cmd53_calls;
 	uint32_t non_pow2_cmd53_seen;
 	uint32_t reset_pulses;
+	uint32_t abort_writes;
+	uint8_t last_abort_fn;
 
 	/* USB mock state */
 	uint8_t *armed_out_buf;
@@ -215,6 +218,10 @@ static int mock_send_cmd(void *ctx, uint8_t cmd_idx, uint32_t arg,
 				if (addr == 0x02U) {
 					m->cccr[0x03U] = wval;
 				}
+				if (addr == 0x06U) {
+					m->abort_writes++;
+					m->last_abort_fn = wval;
+				}
 			}
 			*resp_out = m->cccr[addr];
 			return SDIO_OK;
@@ -268,6 +275,13 @@ static int mock_cmd53_read(void *ctx, uint32_t arg, uint16_t blksz,
 		assert(m->has_dctrl2);
 	}
 
+	if (m->inject_cmd53_err_once != SDIO_OK) {
+		int err = m->inject_cmd53_err_once;
+		m->inject_cmd53_err_once = SDIO_OK;
+		*resp_out = 0U;
+		return err;
+	}
+
 	uint8_t *src = mock_translate(m, fn, off);
 	assert(src != NULL);
 	memcpy(buf, src, total_len);
@@ -294,6 +308,13 @@ static int mock_cmd53_write(void *ctx, uint32_t arg, uint16_t blksz,
 	if (!block_mode && !is_pow2(total_len)) {
 		m->non_pow2_cmd53_seen++;
 		assert(m->has_dctrl2);
+	}
+
+	if (m->inject_cmd53_err_once != SDIO_OK) {
+		int err = m->inject_cmd53_err_once;
+		m->inject_cmd53_err_once = SDIO_OK;
+		*resp_out = 0U;
+		return err;
 	}
 
 	uint8_t *dst = mock_translate(m, fn, off);
@@ -646,6 +667,68 @@ static void test_powersave_wake_busy(void)
 	assert(m.remote_wakeup_count == 2U);
 }
 
+static void test_error_recovery(void)
+{
+	mock_hw_t m;
+	morse_usb_proto_t p;
+	setup_bridge(&m, &p, true, false);
+
+	/* 1. CMD53 write data error triggers CCCR ABORT for Func1 */
+	uint8_t val4[4] = { 0x11, 0x22, 0x33, 0x44 };
+	m.inject_cmd53_err_once = SDIO_ERR_DAT_CRC;
+	host_write(&m, 0x10054d20U, val4, 4U);
+	assert(m.abort_writes == 1U);
+	assert(m.last_abort_fn == 1U);
+
+	/* 2. CMD53 read data error triggers CCCR ABORT for Func2 */
+	uint8_t buf8[8] = { 0 };
+	m.inject_cmd53_err_once = SDIO_ERR_DAT_TIMEOUT;
+	host_read(&m, 0x80101000U, buf8, 8U);
+	assert(m.abort_writes == 2U);
+	assert(m.last_abort_fn == 2U);
+
+	/* 3. CMD53 command timeout does NOT trigger CCCR ABORT */
+	m.inject_cmd53_err_once = SDIO_ERR_CMD_TIMEOUT;
+	host_read(&m, 0x80101000U, buf8, 8U);
+	assert(m.abort_writes == 2U);
+
+	/* 4. 0xDEAD write while card_ready == false still hard-resets & clears IRQ flags */
+	uint32_t prev_resets = m.reset_pulses;
+	p.sdio.card_ready = false;
+	p.sdio_irq_pending = true;
+	p.irq_awaiting_host_ack = true;
+	p.pending_async_wake_irq = true;
+
+	uint8_t dead[4] = { 0xAD, 0xDE, 0x00, 0x00 };
+	host_write(&m, MM6108_REG_RESET, dead, 4U);
+	assert(m.reset_pulses == prev_resets + 1U);
+	assert(p.sdio.card_ready);
+	assert(!p.sdio_irq_pending);
+	assert(!p.irq_awaiting_host_ack);
+	assert(!p.pending_async_wake_irq);
+
+	/* Normal R/W works after recovery */
+	uint8_t got4[4] = { 0 };
+	host_write(&m, 0x10054d20U, val4, 4U);
+	host_read(&m, 0x10054d20U, got4, 4U);
+	assert(memcmp(val4, got4, 4U) == 0);
+
+	/* 5. Failed 0xDEAD SDIO write hard-resets card & clears stale USB IRQ flags */
+	host_write(&m, 0x80100000U, val4, 4U); /* Move Func1 window away from 0x10050000 */
+	m.inject_cmd52_timeout_count = 4;      /* Exhaust BASE_SET_MAX_RETRIES (0..3) */
+	p.sdio_irq_pending = true;
+	p.irq_awaiting_host_ack = true;
+	p.pending_async_wake_irq = true;
+	prev_resets = m.reset_pulses;
+
+	host_write(&m, MM6108_REG_RESET, dead, 4U);
+	assert(m.reset_pulses == prev_resets + 1U);
+	assert(p.sdio.card_ready);
+	assert(!p.sdio_irq_pending);
+	assert(!p.irq_awaiting_host_ack);
+	assert(!p.pending_async_wake_irq);
+}
+
 int main(void)
 {
 	test_basic_rw_and_dctrl2(true, false);
@@ -653,6 +736,7 @@ int main(void)
 	test_quirks_and_resets();
 	test_irq_storm_suppression();
 	test_powersave_wake_busy();
+	test_error_recovery();
 
 	printf("All morse_usb_proto tests passed.\n");
 	return 0;

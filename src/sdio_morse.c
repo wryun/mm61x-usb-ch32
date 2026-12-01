@@ -23,6 +23,7 @@
 #define SDIO_CCCR_IOEx          0x02U
 #define SDIO_CCCR_IORx          0x03U
 #define SDIO_CCCR_IENx          0x04U
+#define SDIO_CCCR_ABORT         0x06U
 #define SDIO_CCCR_IF            0x07U
 #define SDIO_CCCR_SPEED         0x13U
 
@@ -200,6 +201,18 @@ static uint32_t largest_pow2_le(uint32_t n)
 	return p;
 }
 
+static bool is_data_phase_err(int err)
+{
+	return err == SDIO_ERR_DAT_CRC ||
+	       err == SDIO_ERR_DAT_TIMEOUT ||
+	       err == SDIO_ERR_DAT_OTHER;
+}
+
+static void sdio_abort_io(sdio_morse_t *sm, uint8_t fn)
+{
+	(void)cmd52_write(sm, 0U, SDIO_CCCR_ABORT, (uint8_t)(fn & 0x07U));
+}
+
 static int cmd53_read_chunk(sdio_morse_t *sm, uint8_t fn, uint32_t offset,
 			    uint8_t *dst, uint32_t len)
 {
@@ -219,6 +232,9 @@ static int cmd53_read_chunk(sdio_morse_t *sm, uint8_t fn, uint32_t offset,
 			int err = sm->hal->cmd53_read(sm->hal_ctx, arg, SDIO_BLOCK_SIZE,
 						      true, xfer, dst + done, &resp);
 			if (err != SDIO_OK) {
+				if (is_data_phase_err(err)) {
+					sdio_abort_io(sm, fn);
+				}
 				return err;
 			}
 			done += xfer;
@@ -227,6 +243,9 @@ static int cmd53_read_chunk(sdio_morse_t *sm, uint8_t fn, uint32_t offset,
 			int err = sm->hal->cmd53_read(sm->hal_ctx, arg, (uint16_t)rem,
 						      false, rem, dst + done, &resp);
 			if (err != SDIO_OK) {
+				if (is_data_phase_err(err)) {
+					sdio_abort_io(sm, fn);
+				}
 				return err;
 			}
 			done += rem;
@@ -236,6 +255,9 @@ static int cmd53_read_chunk(sdio_morse_t *sm, uint8_t fn, uint32_t offset,
 			int err = sm->hal->cmd53_read(sm->hal_ctx, arg, (uint16_t)step,
 						      false, step, dst + done, &resp);
 			if (err != SDIO_OK) {
+				if (is_data_phase_err(err)) {
+					sdio_abort_io(sm, fn);
+				}
 				return err;
 			}
 			done += step;
@@ -251,6 +273,9 @@ static int cmd53_read_chunk(sdio_morse_t *sm, uint8_t fn, uint32_t offset,
 		uint32_t arg = build_cmd53_arg(false, fn, false, offset, 8U);
 		int err = sm->hal->cmd53_read(sm->hal_ctx, arg, 8U, false, 8U, dst, &resp);
 		if (err != SDIO_OK) {
+			if (is_data_phase_err(err)) {
+				sdio_abort_io(sm, fn);
+			}
 			return err;
 		}
 	}
@@ -277,6 +302,9 @@ static int cmd53_write_chunk(sdio_morse_t *sm, uint8_t fn, uint32_t offset,
 			int err = sm->hal->cmd53_write(sm->hal_ctx, arg, SDIO_BLOCK_SIZE,
 						       true, xfer, src + done, &resp);
 			if (err != SDIO_OK) {
+				if (is_data_phase_err(err)) {
+					sdio_abort_io(sm, fn);
+				}
 				return err;
 			}
 			done += xfer;
@@ -285,6 +313,9 @@ static int cmd53_write_chunk(sdio_morse_t *sm, uint8_t fn, uint32_t offset,
 			int err = sm->hal->cmd53_write(sm->hal_ctx, arg, (uint16_t)rem,
 						       false, rem, src + done, &resp);
 			if (err != SDIO_OK) {
+				if (is_data_phase_err(err)) {
+					sdio_abort_io(sm, fn);
+				}
 				return err;
 			}
 			done += rem;
@@ -294,6 +325,9 @@ static int cmd53_write_chunk(sdio_morse_t *sm, uint8_t fn, uint32_t offset,
 			int err = sm->hal->cmd53_write(sm->hal_ctx, arg, (uint16_t)step,
 						       false, step, src + done, &resp);
 			if (err != SDIO_OK) {
+				if (is_data_phase_err(err)) {
+					sdio_abort_io(sm, fn);
+				}
 				return err;
 			}
 			done += step;
@@ -320,6 +354,7 @@ void sdio_morse_reset_base_addr(sdio_morse_t *sm)
 
 void sdio_morse_hard_reset(sdio_morse_t *sm)
 {
+	sm->hard_reset_count++;
 	sm->hal->set_power(sm->hal_ctx, false);
 	sm->powered = false;
 	sm->card_ready = false;
@@ -560,7 +595,7 @@ int sdio_morse_read(sdio_morse_t *sm, uint32_t addr, uint8_t *data, uint32_t len
 
 int sdio_morse_write(sdio_morse_t *sm, uint32_t addr, const uint8_t *data, uint32_t len)
 {
-	if (!sm->card_ready || data == NULL) {
+	if (data == NULL) {
 		return SDIO_ERR_INVALID_ARG;
 	}
 
@@ -571,6 +606,14 @@ int sdio_morse_write(sdio_morse_t *sm, uint32_t addr, const uint8_t *data, uint3
 			       ((uint32_t)data[2] << 16) |
 			       ((uint32_t)data[3] << 24);
 		is_digital_reset = (val == MM6108_REG_RESET_VALUE);
+	}
+
+	if (!sm->card_ready) {
+		if (is_digital_reset) {
+			dbg_printf("sdio: 0xDEAD write while card not ready, hard-resetting card\n");
+			return sdio_morse_card_init(sm);
+		}
+		return SDIO_ERR_INVALID_ARG;
 	}
 
 	uint32_t offset = 0U;
