@@ -58,6 +58,7 @@ void sdio_morse_init(sdio_morse_t *sm, const sdio_hal_ops_t *hal, void *hal_ctx,
 void sdio_morse_reset_base_addr(sdio_morse_t *sm);
 
 int sdio_morse_card_init(sdio_morse_t *sm);
+bool sdio_morse_probe_alive(sdio_morse_t *sm);
 void sdio_morse_hard_reset(sdio_morse_t *sm);
 
 int sdio_morse_read(sdio_morse_t *sm, uint32_t addr, uint8_t *data, uint32_t len);

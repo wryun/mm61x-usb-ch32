@@ -148,7 +148,7 @@ static void mock_set_power(void *ctx, bool on)
 	mock_hw_t *m = (mock_hw_t *)ctx;
 	m->powered = on;
 	m->clock_en = on;
-	m->sdio_irq_masked = !on;
+	m->sdio_irq_masked = true;
 }
 
 static void mock_set_clock_en(void *ctx, bool enable)
@@ -719,9 +719,12 @@ static void test_error_recovery(void)
 	host_read(&m, 0x10054d20U, got4, 4U);
 	assert(memcmp(val4, got4, 4U) == 0);
 
-	/* 5. Failed 0xDEAD SDIO write hard-resets card & clears stale USB IRQ flags */
+	/* 5. Failed 0xDEAD SDIO write hard-resets card & clears stale USB IRQ flags,
+	 *    while leaving SDIO IRQ unmasked and functional afterwards.
+	 */
 	host_write(&m, 0x80100000U, val4, 4U); /* Move Func1 window away from 0x10050000 */
 	m.inject_cmd52_timeout_count = 4;      /* Exhaust BASE_SET_MAX_RETRIES (0..3) */
+	m.sdio_irq_masked = true;
 	p.sdio_irq_pending = true;
 	p.irq_awaiting_host_ack = true;
 	p.pending_async_wake_irq = true;
@@ -733,6 +736,68 @@ static void test_error_recovery(void)
 	assert(!p.sdio_irq_pending);
 	assert(!p.irq_awaiting_host_ack);
 	assert(!p.pending_async_wake_irq);
+	assert(!m.sdio_irq_masked);
+
+	/* Subsequent SDIO IRQ still delivers EP1 INT IN to host */
+	uint32_t prev_ints = m.int_count;
+	m.sdio_dat1_low = true;
+	m.sdio_irq_masked = true;
+	morse_usb_proto_notify_sdio_irq(&p);
+	morse_usb_proto_poll(&p);
+	assert(m.int_count == prev_ints + 1U);
+	assert(m.int_pending);
+	m.int_pending = false;
+	morse_usb_proto_on_int_in(&p, true, MORSE_USB_INT_SIZE);
+
+	/* 6. Healthy sleeping card survives USB reset without hard-resetting */
+	m.sdio_dat1_low = false;
+	host_read(&m, 0x10054d20U, got4, 4U);
+	morse_usb_proto_on_usb_suspend(&p, true, true);
+	assert(p.sdio.chip_asleep);
+	m.sdio_irq_masked = true;
+	p.sdio_irq_pending = true;
+	prev_resets = m.reset_pulses;
+
+	morse_usb_proto_on_usb_reset(&p);
+	assert(m.reset_pulses == prev_resets);
+	morse_usb_proto_on_configured(&p, 512U);
+	morse_usb_proto_poll(&p);
+	assert(m.reset_pulses == prev_resets);
+	assert(p.sdio.card_ready);
+	assert(!p.sdio.chip_asleep);
+	assert(!m.sdio_irq_masked);
+	assert(m.out_armed);
+
+	host_write(&m, 0x10054d20U, val4, 4U);
+	host_read(&m, 0x10054d20U, got4, 4U);
+	assert(memcmp(val4, got4, 4U) == 0);
+
+	prev_ints = m.int_count;
+	m.sdio_dat1_low = true;
+	m.sdio_irq_masked = true;
+	morse_usb_proto_notify_sdio_irq(&p);
+	morse_usb_proto_poll(&p);
+	assert(m.int_count == prev_ints + 1U);
+	assert(m.int_pending);
+	m.int_pending = false;
+	morse_usb_proto_on_int_in(&p, true, MORSE_USB_INT_SIZE);
+
+	/* 7. Unresponsive card on USB reset falls back to hard reset */
+	m.sdio_dat1_low = false;
+	m.inject_cmd52_timeout_count = 1;
+	prev_resets = m.reset_pulses;
+
+	morse_usb_proto_on_usb_reset(&p);
+	morse_usb_proto_on_configured(&p, 512U);
+	morse_usb_proto_poll(&p);
+	assert(m.reset_pulses == prev_resets + 1U);
+	assert(p.sdio.card_ready);
+	assert(!m.sdio_irq_masked);
+	assert(m.out_armed);
+
+	host_write(&m, 0x10054d20U, val4, 4U);
+	host_read(&m, 0x10054d20U, got4, 4U);
+	assert(memcmp(val4, got4, 4U) == 0);
 }
 
 int main(void)

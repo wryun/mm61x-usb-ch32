@@ -82,15 +82,15 @@ void morse_usb_proto_on_usb_reset(morse_usb_proto_t *ctx)
 	ctx->ep_out_busy = false;
 	ctx->ep_in_busy = false;
 	ctx->int_in_busy = false;
+	if (ctx->sdio.card_ready) {
+		ctx->hal->mask_sdio_irq(ctx->hal_ctx, false);
+	}
 	ctx->sdio_irq_pending = false;
 	ctx->irq_awaiting_host_ack = false;
 	ctx->pending_async_wake_irq = false;
 	ctx->has_remote_wake_ts = false;
 	ctx->first_read_logged = false;
 	ctx->state = MORSE_PROTO_UNCONFIGURED;
-
-	/* Hard reset attached MM6108 so it re-enumerates cleanly on next config */
-	sdio_morse_hard_reset(&ctx->sdio);
 }
 
 void morse_usb_proto_on_configured(morse_usb_proto_t *ctx, uint16_t bulk_mps)
@@ -103,13 +103,7 @@ void morse_usb_proto_on_configured(morse_usb_proto_t *ctx, uint16_t bulk_mps)
 	ctx->ep_out_busy = false;
 	ctx->ep_in_busy = false;
 	ctx->int_in_busy = false;
-
-	if (!ctx->sdio.card_ready) {
-		ctx->state = MORSE_PROTO_INIT_CARD;
-	} else {
-		sdio_morse_wake(&ctx->sdio);
-		arm_cmd_out(ctx);
-	}
+	ctx->state = MORSE_PROTO_INIT_CARD;
 }
 
 void morse_usb_proto_on_usb_suspend(morse_usb_proto_t *ctx, bool suspended, bool remote_wakeup_en)
@@ -268,8 +262,22 @@ void morse_usb_proto_poll(morse_usb_proto_t *ctx)
 
 	switch (ctx->state) {
 	case MORSE_PROTO_INIT_CARD:
-		if (sdio_morse_card_init(&ctx->sdio) != SDIO_OK) {
-			ctx->stat_sdio_errors++;
+		if (ctx->sdio.card_ready && sdio_morse_probe_alive(&ctx->sdio)) {
+			dbg_printf("sdio: card alive across USB reset, skipping hard reset\n");
+			ctx->hal->mask_sdio_irq(ctx->hal_ctx, false);
+			ctx->sdio_irq_pending = false;
+			ctx->irq_awaiting_host_ack = false;
+			ctx->pending_async_wake_irq = false;
+			if (ctx->hal->recheck_sdio_irq(ctx->hal_ctx)) {
+				ctx->sdio_irq_pending = true;
+			}
+		} else {
+			ctx->sdio_irq_pending = false;
+			ctx->irq_awaiting_host_ack = false;
+			ctx->pending_async_wake_irq = false;
+			if (sdio_morse_card_init(&ctx->sdio) != SDIO_OK) {
+				ctx->stat_sdio_errors++;
+			}
 		}
 		arm_cmd_out(ctx);
 		break;
@@ -319,9 +327,15 @@ void morse_usb_proto_poll(morse_usb_proto_t *ctx)
 		uint32_t prev_resets = ctx->sdio.hard_reset_count;
 		int err = sdio_morse_write(&ctx->sdio, ctx->cmd_addr, ctx->xfer_buf, ctx->cmd_len);
 		if (ctx->sdio.hard_reset_count != prev_resets) {
+			ctx->hal->mask_sdio_irq(ctx->hal_ctx, false);
 			ctx->sdio_irq_pending = false;
 			ctx->irq_awaiting_host_ack = false;
 			ctx->pending_async_wake_irq = false;
+			if (ctx->sdio.card_ready && !ctx->sdio.chip_asleep) {
+				if (ctx->hal->recheck_sdio_irq(ctx->hal_ctx)) {
+					ctx->sdio_irq_pending = true;
+				}
+			}
 		}
 		if (err != SDIO_OK) {
 			dbg_printf("usb: WRITE addr=%08x len=%u err=%d ready=%u\n",

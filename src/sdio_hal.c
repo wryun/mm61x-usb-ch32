@@ -170,7 +170,7 @@ static void hal_set_power(void *ctx, bool on)
 		apply_clkcr(true);
 		SDIO->DCTRL = SDIO_DCTRL_SDIOEN;
 		SDIO->ICR = SDIO_CMD_FLAGS_MASK | SDIO_DATA_FLAGS_MASK | SDIO_STA_SDIOIT;
-		SDIO->MASK = SDIO_STA_SDIOIT;
+		SDIO->MASK = 0U;
 	} else {
 		SDIO->MASK = 0U;
 		dma2_ch4_stop();
@@ -548,6 +548,7 @@ static void hal_mask_sdio_irq(void *ctx, bool enable)
 {
 	(void)ctx;
 	if (enable) {
+		SDIO->ICR = SDIO_STA_SDIOIT;
 		SDIO->MASK |= SDIO_STA_SDIOIT;
 	} else {
 		SDIO->MASK &= ~SDIO_STA_SDIOIT;

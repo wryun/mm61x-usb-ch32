@@ -370,6 +370,19 @@ void sdio_morse_hard_reset(sdio_morse_t *sm)
 	sm->hal->delay_ms(sm->hal_ctx, 20U);
 }
 
+bool sdio_morse_probe_alive(sdio_morse_t *sm)
+{
+	uint8_t val = 0U;
+
+	if (!sm->card_ready) {
+		return false;
+	}
+
+	sdio_morse_wake(sm);
+	int err = cmd52_read(sm, 0U, SDIO_CCCR_IORx, &val);
+	return (err == SDIO_OK) && ((val & 0x06U) == 0x06U);
+}
+
 int sdio_morse_card_init(sdio_morse_t *sm)
 {
 	uint32_t resp = 0U;
@@ -535,6 +548,7 @@ int sdio_morse_card_init(sdio_morse_t *sm)
 	sdio_morse_reset_base_addr(sm);
 	sm->card_ready = true;
 	sm->chip_asleep = false;
+	sm->hal->mask_sdio_irq(sm->hal_ctx, true);
 	dbg_printf("sdio_init: OK rca=%04x hs=%u\n",
 		   (unsigned int)(sm->rca >> 16), (unsigned int)(sm->high_speed_active ? 1U : 0U));
 	return SDIO_OK;

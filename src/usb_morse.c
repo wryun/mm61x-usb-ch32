@@ -44,12 +44,12 @@ static void usb_remote_wakeup(void *ctx)
 	(void)ctx;
 	/*
 	 * TinyUSB's dcd_wch_usbhs_v1.c leaves dcd_remote_wakeup() empty.
-	 * Drive an 8 ms K-state resume pulse directly via USBHSD->HOST_CTRL.
+	 * Drive an 8 ms K-state resume pulse via device-mode USBHSD->SUSPEND.
 	 */
 	(void)tud_remote_wakeup();
-	USBHSD->HOST_CTRL |= USBHS_UH_REMOTE_WKUP;
+	USBHSD->SUSPEND |= USBHS_USB_WAKEUP_ST;
 	board_delay_ms(8U);
-	USBHSD->HOST_CTRL &= (uint8_t)~USBHS_UH_REMOTE_WKUP;
+	USBHSD->SUSPEND &= (uint8_t)~USBHS_USB_WAKEUP_ST;
 	board_delay_ms(1U);
 }
 
